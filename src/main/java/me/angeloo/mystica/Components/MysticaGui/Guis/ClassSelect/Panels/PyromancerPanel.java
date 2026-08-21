@@ -44,7 +44,7 @@ public class PyromancerPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.PYROMANCER_ICON,
+                ConstructedIcons.FIERY_WING,
 
                 List.of(
                         SubClass.PYROMANCER.getDisplayName(),

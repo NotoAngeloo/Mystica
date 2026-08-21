@@ -9,6 +9,7 @@ import me.angeloo.mystica.Components.ProfileComponents.EquipSkills;
 import me.angeloo.mystica.Components.ProfileComponents.ProfileManager;
 import me.angeloo.mystica.Mystica;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
+import me.angeloo.mystica.Utility.ShapeRenderer.Space.SpaceGlyph;
 import org.bukkit.entity.Player;
 
 public class AbilityBarRenderer {
@@ -88,13 +89,15 @@ public class AbilityBarRenderer {
             AbilityRenderState state = new AbilityRenderState(finalRemaining, finalBase);
 
             //-17
-            bar.append("\uF809\uF801");
+            //bar.append("\uF809\uF801");
+            bar.append(SpaceGlyph.width(-17));
 
             String glyph = getRadialGlyph(state);
             bar.append(glyph);
 
             //-17
-            bar.append("\uF809\uF801");
+            //bar.append("\uF809\uF801");
+            bar.append(SpaceGlyph.width(-17));
 
             bar.append(KEYBIND_F);
 
@@ -141,13 +144,15 @@ public class AbilityBarRenderer {
             AbilityRenderState state = new AbilityRenderState(finalRemaining, finalBase);
 
             //-17
-            bar.append("\uF809\uF801");
+            //bar.append("\uF809\uF801");
+            bar.append(SpaceGlyph.width(-17));
 
             String glyph = getRadialGlyph(state);
             bar.append(glyph);
 
             //-17
-            bar.append("\uF809\uF801");
+            //bar.append("\uF809\uF801");
+            bar.append(SpaceGlyph.width(-17));
 
             bar.append(KEYBIND1_8[slot]);
 
@@ -166,13 +171,15 @@ public class AbilityBarRenderer {
             AbilityRenderState state = new AbilityRenderState(gcdRemaining, gcdBase);
 
             //-17
-            bar.append("\uF809\uF801");
+            //bar.append("\uF809\uF801");
+            bar.append(SpaceGlyph.width(-17));
 
             String glyph = getRadialGlyph(state);
             bar.append(glyph);
 
             //-17
-            bar.append("\uF809\uF801");
+            //bar.append("\uF809\uF801");
+            bar.append(SpaceGlyph.width(-17));
 
             bar.append(KEYBIND_LMB);
             count++;
@@ -183,13 +190,15 @@ public class AbilityBarRenderer {
         if(player.isSneaking()){
             bar.append("\ue3a9");
             //-17
-            bar.append("\uF809\uF801");
+            //bar.append("\uF809\uF801");
+            bar.append(SpaceGlyph.width(-17));
             bar.append(KEYBIND_SCROLL);
         }
         else{
             bar.append("\ue3a8");
             //-17
-            bar.append("\uF809\uF801");
+            //bar.append("\uF809\uF801");
+            bar.append(SpaceGlyph.width(-17));
             bar.append(KEYBIND_RMB);
         }
 
@@ -199,9 +208,10 @@ public class AbilityBarRenderer {
         //////////////////////////
         //anchor -207
         //-256
-        offset.append("\uF80D");
+        //offset.append("\uF80D");
         //+49
-        offset.append("\uF82A\uF829\uF821");
+        //offset.append("\uF82A\uF829\uF821");
+        offset.append(SpaceGlyph.width(-207));
 
 
         int totalWidth = 207;
@@ -213,7 +223,10 @@ public class AbilityBarRenderer {
 
         //try to have equal nextLineOffset and padding no matter how many "count"
 
-        for(int i = 0; i< PIXELS.length;i++){
+        offset.append(SpaceGlyph.width(leftPad));
+        bar.append(SpaceGlyph.width(rightPad));
+
+        /*for(int i = 0; i< PIXELS.length;i++){
             while (leftPad>=PIXELS[i]){
                 offset.append(GLYPHS[i]);
                 leftPad -= PIXELS[i];
@@ -225,7 +238,7 @@ public class AbilityBarRenderer {
                 bar.append(GLYPHS[i]);
                 rightPad -= PIXELS[i];
             }
-        }
+        }*/
 
         offset.append(bar);
 

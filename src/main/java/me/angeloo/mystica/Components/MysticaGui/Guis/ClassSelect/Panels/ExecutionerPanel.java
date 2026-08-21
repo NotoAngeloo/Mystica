@@ -44,7 +44,7 @@ public class ExecutionerPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.EXECUTIONER_ICON,
+                ConstructedIcons.DEATH_GAZE,
 
                 List.of(
                         SubClass.EXECUTIONER.getDisplayName(),

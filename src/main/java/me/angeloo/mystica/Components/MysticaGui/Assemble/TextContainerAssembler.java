@@ -5,6 +5,7 @@ import me.angeloo.mystica.Components.MysticaGui.DrawCommand.DrawCommand;
 import me.angeloo.mystica.Components.MysticaGui.Font.*;
 import me.angeloo.mystica.Components.MysticaGui.Render.RenderCursor;
 import me.angeloo.mystica.Mystica;
+import me.angeloo.mystica.Utility.ShapeRenderer.Space.SpaceGlyph;
 import me.angeloo.mystica.Utility.ShapeRenderer.Text.LayoutEngine;
 import me.angeloo.mystica.Utility.ShapeRenderer.Text.LineData;
 import me.angeloo.mystica.Utility.ShapeRenderer.Text.StringGlyph;
@@ -98,11 +99,13 @@ public class TextContainerAssembler {
                 int variant = size.startVariant() + dy;
 
                 builder.append(region.getVariant(variant).unicode());
-                builder.append(UiSpacing.offset(-1));
+                builder.append(SpaceGlyph.width(-1));
+                //builder.append(UiSpacing.offset(-1));
             }
 
             if(dy!=h-1){
-                builder.append(UiSpacing.offset(-16 * w));
+                builder.append(SpaceGlyph.width(-16 * w));
+                //builder.append(UiSpacing.offset(-16 * w));
             }
 
 

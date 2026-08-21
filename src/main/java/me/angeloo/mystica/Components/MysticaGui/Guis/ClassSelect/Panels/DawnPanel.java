@@ -44,7 +44,7 @@ public class DawnPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.DAWN_ICON,
+                ConstructedIcons.LIGHT_WELL,
 
                 List.of(
                         SubClass.DAWN.getDisplayName(),

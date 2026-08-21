@@ -1,6 +1,6 @@
 package me.angeloo.mystica.Components.MysticaGui.Render;
 
-import me.angeloo.mystica.Components.MysticaGui.Font.UiSpacing;
+import me.angeloo.mystica.Utility.ShapeRenderer.Space.SpaceGlyph;
 
 public final class RenderCursor {
 
@@ -22,9 +22,11 @@ public final class RenderCursor {
             return;
         }
 
-        builder.append(
+        builder.append(SpaceGlyph.width(delta));
+
+        /*builder.append(
                 UiSpacing.offset(delta)
-        );
+        );*/
 
         position = target;
     }

@@ -44,7 +44,7 @@ public class ChaosPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.CHAOS_ICON,
+                ConstructedIcons.EVIL_SPIRIT,
 
                 List.of(
                         SubClass.CHAOS.getDisplayName(),

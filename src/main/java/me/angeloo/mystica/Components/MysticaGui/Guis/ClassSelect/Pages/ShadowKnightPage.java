@@ -69,7 +69,7 @@ public class ShadowKnightPage extends GuiPage {
 
         context.drawIcon(6, 0, UiGlyphs.RANGER_ICON);
 
-        context.drawIcon(6, 54, UiGlyphs.BUTTON_3x3);
+        context.drawIcon(6, 54, UiGlyphs.SHADOW_KNIGHT_BUTTON_3x3);
 
         context.drawIcon(6, 126, UiGlyphs.WARRIOR_ICON);
 
@@ -262,6 +262,37 @@ public class ShadowKnightPage extends GuiPage {
                         session.setCurrentPage(gui.getWarriorPage());
                         gui.setSelectedSubclass(null);
                         guiManager.refresh(p);
+                    }
+                }
+        );
+
+        button(
+                context,
+                new GuiButton(){
+                    @Override
+                    public int slot(){return 85;}
+
+                    @Override
+                    public Set<Integer> interactionSlots(){
+                        return Set.of(84,85,86);
+                    }
+
+                    @Override
+                    public Glyph glyph(){
+                        return UiGlyphs.BUTTON_1;
+                    }
+
+                    @Override
+                    public void click(
+                            Player p,
+                            GuiPage page,
+                            InventoryClickEvent event
+                    ){
+
+                        //set class
+                        gui.getClassSetter().setClass(p, PlayerClass.SHADOW_KNIGHT);
+
+                        guiManager.close(p);
                     }
                 }
         );

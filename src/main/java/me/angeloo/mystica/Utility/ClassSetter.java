@@ -1,9 +1,12 @@
 package me.angeloo.mystica.Utility;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
+import me.angeloo.mystica.Components.Items.Equipment.GearReader;
 import me.angeloo.mystica.Components.Items.Equipment.MysticaEquipment;
+import me.angeloo.mystica.Components.Items.ItemRarity;
+import me.angeloo.mystica.Components.Items.MysticaItemFactory;
 import me.angeloo.mystica.Components.ProfileComponents.Profile;
-import me.angeloo.mystica.Components.ProfileComponents.StatCalculator;
+import me.angeloo.mystica.Components.ProfileComponents.ClassStatCalculator;
 import me.angeloo.mystica.Components.ProfileComponents.Stats;
 import me.angeloo.mystica.CustomEvents.HudUpdateEvent;
 
@@ -19,14 +22,16 @@ import org.bukkit.entity.Player;
 
 public class ClassSetter {
 
-    private final StatCalculator statCalculator;
+    private final ClassStatCalculator classStatCalculator;
     private final ProfileManager profileManager;
+    private final MysticaItemFactory mysticaItemFactory;
     //private final DisplayWeapons displayWeapons;
     private final GearReader gearReader;
 
     public ClassSetter(Mystica main){
-        statCalculator = main.getStatCalculator();
+        classStatCalculator = main.getStatCalculator();
         profileManager = main.getProfileManager();
+        mysticaItemFactory = main.getMysticaItemFactory();
         //displayWeapons = main.getDisplayWeapons();
         gearReader = new GearReader(main);
     }
@@ -46,17 +51,22 @@ public class ClassSetter {
 
         playerProfile.setPlayerSubclass(null);
         //Stats stats = profileManager.getAnyProfile(player).getStats();
-        Stats stats = statCalculator.calculate(profileManager.getAnyProfile(player).getStats().getLevel(), playerClass, null);
+        Stats stats = classStatCalculator.calculate(profileManager.getAnyProfile(player).getStats().getLevel(), playerClass, null);
         profileManager.getAnyProfile(player).setStats(stats);
         //profileManager.getAnyProfile(player).getStats().setLevelStats(profileManager.getAnyProfile(player).getStats().getLevel(), playerClass, null);
         player.sendMessage("You are now a(n) " + playerClass.name());
 
 
-        MysticaEquipment weapon = profileManager.getAnyProfile(player).getPlayerEquipment().getWeapon();
+        //give equipment here temporarily
+
+        MysticaEquipment weapon = mysticaItemFactory.createDefaultEquipment("COMMON_ASSASSIN_WEAPON");
+        playerProfile.getPlayerEquipment().setWeapon(weapon);
+
+        /*MysticaEquipment weapon = profileManager.getAnyProfile(player).getPlayerEquipment().getWeapon();
         MysticaEquipment helmet = profileManager.getAnyProfile(player).getPlayerEquipment().getHelmet();
         MysticaEquipment chest = profileManager.getAnyProfile(player).getPlayerEquipment().getChestPlate();
         MysticaEquipment legs = profileManager.getAnyProfile(player).getPlayerEquipment().getLeggings();
-        MysticaEquipment boots = profileManager.getAnyProfile(player).getPlayerEquipment().getBoots();
+        MysticaEquipment boots = profileManager.getAnyProfile(player).getPlayerEquipment().getBoots();*/
 
         /*if(weapon != null){
             weapon.setPlayerClass(playerClass);

@@ -2,6 +2,7 @@ package me.angeloo.mystica.Components.ProfileComponents;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.Creatures.CreaturesAndCharactersManager;
+import me.angeloo.mystica.Components.Items.Equipment.EquipmentType;
 import me.angeloo.mystica.Components.OldGuis.Storage.MysticaBagCollection;
 import me.angeloo.mystica.Components.Items.Equipment.MysticaEquipment;
 import me.angeloo.mystica.Components.Items.MysticaItem;
@@ -45,7 +46,7 @@ public class ProfileManager {
 
     private final QuestManager questManager;
 
-    private final StatCalculator statCalculator;
+    private final ClassStatCalculator classStatCalculator;
 
 
     private final MysticaPartyManager mysticaPartyManager;
@@ -53,7 +54,7 @@ public class ProfileManager {
 
     private final File subFolder;
     private final ProfileFileWriter profileFileWriter;
-    private final PathingManager pathingManager;
+    //private final PathingManager pathingManager;
 
     private final Map<UUID, PlayerProfile> playerProfiles = new HashMap<>();
     private final Map<UUID, FakePlayerProfile> fakePlayerProfileMap = new HashMap<>();
@@ -83,7 +84,7 @@ public class ProfileManager {
 
     public ProfileManager(Mystica main) {
         this.main = main;
-        statCalculator = main.getStatCalculator();
+        classStatCalculator = main.getStatCalculator();
         bossManager = new BossManager(main, this);
         this.questManager = main.getQuestManager();
         mysticaPartyManager = new MysticaPartyManager(this);
@@ -98,7 +99,7 @@ public class ProfileManager {
         }
         this.subFolder = subfolder;
         profileFileWriter = main.getProfileFileWriter();
-        pathingManager = main.getPathingManager();
+        //pathingManager = main.getPathingManager();
     }
 
     public void saveProfilesToConfig(){
@@ -116,13 +117,13 @@ public class ProfileManager {
 
             PlayerBossLevel playerBossLevel = profile.getPlayerBossLevel();
 
-            String playername = Bukkit.getOfflinePlayer(uuid).getName();
+            String playerName = Bukkit.getOfflinePlayer(uuid).getName();
 
             //MysticaBagCollection collection = profile.getMysticaBagCollection();
 
             YamlConfiguration config = profileFileWriter.createOrLoadProfileFile(uuid);
 
-            config.set(id + ".name", playername);
+            config.set(id + ".name", playerName);
 
             config.set(id + ".stats.level", stats.getLevel());
 
@@ -136,8 +137,22 @@ public class ProfileManager {
             }
 
 
+            ConfigurationSection equipmentSection = config.createSection(id + ".equipment");
 
-            int eqSlot = -1;
+            for(EquipmentType type : EquipmentType.values()){
+
+                MysticaEquipment equipment = playerEquipment.getSlot(type);
+
+                if(equipment == null){
+                    equipmentSection.set(type.name(), null);
+                    continue;
+                }
+
+                equipmentSection.createSection(type.name(), equipment.serialize());
+
+            }
+
+            /*int eqSlot = -1;
             for(MysticaItem equipment : playerEquipment.getEquipment()){
 
                 eqSlot++;
@@ -178,7 +193,7 @@ public class ProfileManager {
                     config.set(id + ".equipment." + equipment.getId() + "." + entry.getKey(), entry.getValue());
                 }
 
-            }
+            }*/
 
 
 
@@ -283,7 +298,7 @@ public class ProfileManager {
 
                     //Stats stats = new Stats(level,50,100,50,50, 1);
                     //stats.setLevelStats(level, playerClass, playerSubclass);
-                    Stats stats = statCalculator.calculate(level, playerClass, subClass);
+                    Stats stats = classStatCalculator.calculate(level, playerClass, subClass);
 
                     int hp = stats.getHealth();
 
@@ -291,7 +306,7 @@ public class ProfileManager {
                     PlayerEquipment playerEquipment = new PlayerEquipment(new MysticaEquipment[5]);
 
 
-                    ConfigurationSection equipmentSection = config.getConfigurationSection(id + ".equipment");
+                    /*ConfigurationSection equipmentSection = config.getConfigurationSection(id + ".equipment");
 
                     if(equipmentSection != null){
 
@@ -331,7 +346,7 @@ public class ProfileManager {
 
                         }
 
-                    }
+                    }*/
 
 
 

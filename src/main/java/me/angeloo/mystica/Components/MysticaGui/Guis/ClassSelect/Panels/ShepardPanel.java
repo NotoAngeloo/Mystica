@@ -44,7 +44,7 @@ public class ShepardPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.SHEPARD_ICON,
+                ConstructedIcons.ENLIGHTENMENT,
 
                 List.of(
                         SubClass.SHEPARD.getDisplayName(),

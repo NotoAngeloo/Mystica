@@ -1,8 +1,8 @@
 package me.angeloo.mystica.Utility.ShapeRenderer.Icon;
 
 import me.angeloo.mystica.Components.MysticaGui.DrawCommand.DrawIconCommand.DrawConstructedIconCommand;
-import me.angeloo.mystica.Components.MysticaGui.Font.UiSpacing;
 import me.angeloo.mystica.Utility.ShapeRenderer.PixelGlyphRegistry;
+import me.angeloo.mystica.Utility.ShapeRenderer.Space.SpaceGlyph;
 import net.md_5.bungee.api.ChatColor;
 
 import java.awt.*;
@@ -47,16 +47,18 @@ public class ConstructedIconRenderer {
                 sb.append(pixel);
 
                 if (x < image.getWidth() - 1) {
-                    sb.append("\uF801");
+                    sb.append(SpaceGlyph.width(-1));
+                    //sb.append("\uF801");
                 }
             }
 
             if (y != image.getHeight() - 1) {
-                sb.append(
+                sb.append(SpaceGlyph.width(-image.getWidth()-1));
+                /*sb.append(
                         UiSpacing.offset(
                                 -image.getWidth() - 1
                         )
-                );
+                );*/
             }
         }
 

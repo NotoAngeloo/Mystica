@@ -3,6 +3,8 @@ package me.angeloo.mystica.Components.Commands;
 import me.angeloo.mystica.Components.MysticaGui.GuiManager;
 
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelect;
+import me.angeloo.mystica.Mystica;
+import me.angeloo.mystica.Utility.ClassSetter;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -14,9 +16,11 @@ import org.jetbrains.annotations.NotNull;
 
 public class ClassSelectCommand implements CommandExecutor {
 
+    private final ClassSetter classSetter;
     private final GuiManager guiManager;
 
-    public ClassSelectCommand(GuiManager guiManager){
+    public ClassSelectCommand(Mystica main, GuiManager guiManager) {
+        this.classSetter = main.getClassSetter();
         this.guiManager = guiManager;
     }
 
@@ -55,7 +59,7 @@ public class ClassSelectCommand implements CommandExecutor {
         }
 
         if(player != null){
-            guiManager.open(player, new ClassSelect(guiManager));
+            guiManager.open(player, new ClassSelect(classSetter, guiManager));
         }
 
 

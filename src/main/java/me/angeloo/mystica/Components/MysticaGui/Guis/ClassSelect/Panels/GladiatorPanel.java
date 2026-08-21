@@ -44,7 +44,7 @@ public class GladiatorPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.GLADIATOR_ICON,
+                ConstructedIcons.GLADIATOR_HEART,
 
                 List.of(
                         SubClass.GLADIATOR.getDisplayName(),

@@ -128,7 +128,7 @@ public class DeathManager {
 
             if(target instanceof Player player){
 
-                if(!profileManager.getCompanions((Player) target).isEmpty()){
+                if(!profileManager.getCompanions(player).isEmpty()){
                     for(UUID companion : profileManager.getCompanions(player)){
 
                         LivingEntity livingEntity = (LivingEntity) Bukkit.getEntity(companion);

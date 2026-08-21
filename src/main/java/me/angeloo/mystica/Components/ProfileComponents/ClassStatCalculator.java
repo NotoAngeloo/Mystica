@@ -3,7 +3,7 @@ package me.angeloo.mystica.Components.ProfileComponents;
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
 
-public final class StatCalculator {
+public final class ClassStatCalculator {
 
     public Stats calculate(int level,
                            PlayerClass playerClass,

@@ -1,6 +1,7 @@
 package me.angeloo.mystica.Utility.ShapeRenderer.Text;
 
 import me.angeloo.mystica.Utility.ShapeRenderer.PixelGlyphRegistry;
+import me.angeloo.mystica.Utility.ShapeRenderer.Space.SpaceGlyph;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -13,8 +14,6 @@ public class CharGlyph {
     // cache per ascent
     private final Map<Integer, String> rendered = new HashMap<>();
 
-    private final String[] ADVANCE_GLYPH = {"","\uF821","\uF822","\uF823","\uF824","\uF825","\uF826","\uF827","\uF828"};
-    private final String[] REVERSE_GLYPH = {"","\uF801","\uF802","\uF803","\uF804","\uF805","\uF806","\uF807","\uF808"};
 
     public CharGlyph(PixelMatrix matrix) {
         this.matrix = matrix;
@@ -59,6 +58,8 @@ public class CharGlyph {
                 }
             }
 
+
+
             int currentWidth = (lastFilled == -1) ? 0 : lastFilled + 1;
             maxWidth = Math.max(maxWidth, currentWidth);
 
@@ -66,15 +67,17 @@ public class CharGlyph {
             if (lastFilled == -1) {
 
                 // still apply reverse spacing for empty rows
-                if (y != 7) {
-                    sb.append(REVERSE_GLYPH[0]);
-                }
+                /*if (y != 7) {
+                    //sb.append(REVERSE_GLYPH[0]);
+                    //sb.append(SpaceGlyph.width())
+                }*/
 
                 // still handle final row logic
                 if (y == 7) {
-                    if (maxWidth > 0) {
-                        sb.append(ADVANCE_GLYPH[maxWidth]);
+                    if(maxWidth>0){
+                        sb.append(SpaceGlyph.width(maxWidth));
                     }
+
                 }
 
                 continue;
@@ -92,7 +95,8 @@ public class CharGlyph {
                 }
 
                 if (spaces > 0) {
-                    sb.append(ADVANCE_GLYPH[spaces]);
+                    //sb.append(ADVANCE_GLYPH[spaces]);
+                    sb.append(SpaceGlyph.width(spaces));
                     spaces = 0;
                 }
 
@@ -100,27 +104,32 @@ public class CharGlyph {
 
                 sb.append(registry.get(ascent).getUnicode());
                 //-1
-                sb.append("\uF801");
+                //sb.append("\uF801");
+                sb.append(SpaceGlyph.width(-1));
 
                 x++;
             }
 
             if (y != 7) {
-                sb.append(REVERSE_GLYPH[currentWidth]);
+                //sb.append(REVERSE_GLYPH[currentWidth]);
+                sb.append(SpaceGlyph.width(-currentWidth));
             }
+
 
             if (y == 7) {
 
                 int adjustment = maxWidth - currentWidth;
 
                 if (adjustment > 0) {
-                    sb.append(ADVANCE_GLYPH[adjustment]);
+                    //sb.append(ADVANCE_GLYPH[adjustment]);
+                    sb.append(SpaceGlyph.width(adjustment));
                 }
             }
         }
 
         //characters need to have space between eachother
-        sb.append("\uF821");
+        //sb.append("\uF821");
+        sb.append(SpaceGlyph.width(1));
 
         return sb.toString();
     }

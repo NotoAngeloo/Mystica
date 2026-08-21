@@ -44,7 +44,7 @@ public class TemplarPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.TEMPLAR_ICON,
+                ConstructedIcons.SANCTITY_SHIELD,
 
                 List.of(
                         SubClass.TEMPLAR.getDisplayName(),

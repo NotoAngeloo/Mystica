@@ -44,7 +44,7 @@ public class TamerPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.TAMER_ICON,
+                ConstructedIcons.WILD_ROAR,
 
                 List.of(
                         SubClass.TAMER.getDisplayName(),

@@ -44,7 +44,7 @@ public class BloodPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.BLOOD_ICON,
+                ConstructedIcons.BLOOD_SHIELD,
 
                 List.of(
                         SubClass.BLOOD.getDisplayName(),

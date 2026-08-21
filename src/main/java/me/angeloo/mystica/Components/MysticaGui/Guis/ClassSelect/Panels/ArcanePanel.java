@@ -44,7 +44,7 @@ public class ArcanePanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.ARCANE_ICON,
+                ConstructedIcons.ARCANE_MISSILES,
 
                 List.of(
                         SubClass.ARCANE.getDisplayName(),

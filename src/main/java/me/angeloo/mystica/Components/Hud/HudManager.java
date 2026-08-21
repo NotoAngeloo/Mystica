@@ -17,6 +17,7 @@ import me.angeloo.mystica.Mystica;
 import me.angeloo.mystica.Utility.BossManager;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
 import me.angeloo.mystica.Utility.Logic.DamageBoardPlaceholders;
+import me.angeloo.mystica.Utility.ShapeRenderer.Space.SpaceGlyph;
 import me.angeloo.mystica.Utility.ShapeRenderer.Text.LayoutEngine;
 import me.angeloo.mystica.Utility.ShapeRenderer.Text.LineData;
 import me.angeloo.mystica.Utility.ShapeRenderer.Text.StringRenderer;
@@ -70,13 +71,20 @@ public class HudManager {
     private static final int[] PIXELS = {64, 32, 16, 8, 4, 2, 1};
 
     private static final String[] GLYPHS = {
-            "\uF82B",
+            SpaceGlyph.width(64),
+            SpaceGlyph.width(32),
+            SpaceGlyph.width(16),
+            SpaceGlyph.width(8),
+            SpaceGlyph.width(4),
+            SpaceGlyph.width(2),
+            SpaceGlyph.width(1)
+            /*"\uF82B",
             "\uF82A",
             "\uF829",
             "\uF828",
             "\uF824",
             "\uF822",
-            "\uF821"
+            "\uF821"*/
     };
 
 
@@ -240,15 +248,16 @@ public class HudManager {
         StringBuilder builder = new StringBuilder();
 
         int width = statusEffectRenderer.getStatusWidth(player);
+        builder.append(SpaceGlyph.width(width));
 
-        for (int i = 0; i < PIXELS.length; i++) {
+        /*for (int i = 0; i < PIXELS.length; i++) {
 
             while (width >= PIXELS[i]) {
                 builder.append(GLYPHS[i]);
                 width -= PIXELS[i];
             }
 
-        }
+        }*/
 
         builder.append(getPlayerHealthBar(player));
 
@@ -324,7 +333,8 @@ public class HudManager {
 
                 builder.append(actionBarResourceBackground);
                 //-104
-                builder.append("\uF80B\uF80A\uF808");
+                builder.append(SpaceGlyph.width(-104));
+                //builder.append("\uF80B\uF80A\uF808");
 
                 builder.append(ChatColor.GREEN);
                 //grab this from the indexer
@@ -333,7 +343,8 @@ public class HudManager {
                 builder.append(ChatColor.RESET);
 
                 //-104
-                builder.append("\uF80B\uF80A\uF808");
+                builder.append(SpaceGlyph.width(-104));
+                //builder.append("\uF80B\uF80A\uF808");
 
 
 
@@ -436,7 +447,8 @@ public class HudManager {
         builder.append(ChatColor.RESET);
         builder.append(actionBarResourceBackground);
         //-104
-        builder.append("\uF80B\uF80A\uF808");
+        //builder.append("\uF80B\uF80A\uF808");
+        builder.append(SpaceGlyph.width(-104));
 
         if(amount == 40){
             builder.append(ChatColor.RED);
@@ -476,7 +488,8 @@ public class HudManager {
         builder.append(ChatColor.RESET);
         builder.append(actionBarResourceBackground);
         //-104
-        builder.append("\uF80B\uF80A\uF808");
+        builder.append(SpaceGlyph.width(-104));
+        //builder.append("\uF80B\uF80A\uF808");
         builder.append(ChatColor.BLUE);
         //grab this from the indexer
         builder.append(actionBarResource[amount]);
@@ -508,7 +521,8 @@ public class HudManager {
         builder.append(ChatColor.RESET);
         builder.append(actionBarResourceBackground);
         //-104
-        builder.append("\uF80B\uF80A\uF808");
+        builder.append(SpaceGlyph.width(-104));
+        //builder.append("\uF80B\uF80A\uF808");
 
         builder.append(ChatColor.YELLOW);
         //grab this from the indexer
@@ -541,7 +555,8 @@ public class HudManager {
         builder.append(ChatColor.RESET);
         builder.append(actionBarResourceBackground);
         //-104
-        builder.append("\uF80B\uF80A\uF808");
+        builder.append(SpaceGlyph.width(-104));
+        //builder.append("\uF80B\uF80A\uF808");
 
         builder.append(ChatColor.DARK_RED);
         //grab this from the indexer
@@ -563,7 +578,8 @@ public class HudManager {
         builder.append(ChatColor.RESET);
         builder.append(actionBarResourceBackground);
         //-104
-        builder.append("\uF80B\uF80A\uF808");
+        builder.append(SpaceGlyph.width(-104));
+        //builder.append("\uF80B\uF80A\uF808");
 
 
         //grab this from the indexer
@@ -614,7 +630,8 @@ public class HudManager {
         builder.append(ChatColor.RESET);
         builder.append(actionBarResourceBackground);
         //-104
-        builder.append("\uF80B\uF80A\uF808");
+        //builder.append("\uF80B\uF80A\uF808");
+        builder.append(SpaceGlyph.width(-104));
         builder.append(ChatColor.DARK_PURPLE);
         //builder.append(ChatColor.e);
         //grab this from the indexer
@@ -633,8 +650,12 @@ public class HudManager {
 
         int maxCombo = 4;
 
-        if(profileManager.getAnyProfile(player).getPlayerSubclass().equals(SubClass.DUELIST)){
-            maxCombo = 5;
+        SubClass subClass = profileManager.getAnyProfile(player).getPlayerSubclass();
+
+        if(subClass != null){
+            if(profileManager.getAnyProfile(player).getPlayerSubclass().equals(SubClass.DUELIST)){
+                maxCombo = 5;
+            }
         }
 
         builder.append(ChatColor.RESET);
@@ -656,7 +677,8 @@ public class HudManager {
         builder.append(ChatColor.RESET);
         builder.append(actionBarResourceBackground);
         //-104
-        builder.append("\uF80B\uF80A\uF808");
+        //builder.append("\uF80B\uF80A\uF808");
+        builder.append(SpaceGlyph.width(-104));
 
         //grab this from the indexer
         builder.append(actionBarResource[0]);
@@ -704,9 +726,11 @@ public class HudManager {
 
                 //this moves to the front
                 //-256
-                castBar.append("\uF80D");
+                //castBar.append("\uF80D");
+                castBar.append(SpaceGlyph.width(-256));
                 //+49
-                castBar.append("\uF82A\uF829\uF821");
+                //castBar.append("\uF82A\uF829\uF821");
+                castBar.append(SpaceGlyph.width(49));
 
                 double ratio = percent / 100;
 
@@ -721,14 +745,16 @@ public class HudManager {
                 }
 
                 //+53, to make it centered
-                castBar.append("\uF82A\uF829\uF825");
+                //castBar.append("\uF82A\uF829\uF825");
+                castBar.append(SpaceGlyph.width(53));
 
                 //put icon first
                 castBar.append(abilityManager.getSkillCurrentlyCasting(player));
 
                 castBar.append(playerCastBarBackground);
                 //-83
-                castBar.append("\uF80B\uF809\uF803");
+                //.append("\uF80B\uF809\uF803");
+                castBar.append(SpaceGlyph.width(-83));
 
                 castBar.append(ChatColor.GRAY);
 
@@ -792,7 +818,8 @@ public class HudManager {
 
             if(hasEffects){
                 //+17
-                builder.append("\uF829\uF821");
+                //builder.append("\uF829\uF821");
+                builder.append(SpaceGlyph.width(17));
             }
 
 
@@ -811,7 +838,8 @@ public class HudManager {
 
             if(hasEffects){
                 //+17
-                builder.append("\uF829\uF821");
+                //builder.append("\uF829\uF821");
+                builder.append(SpaceGlyph.width(17));
             }
 
             builder.append(getTargetStatusEffects(entity));
@@ -835,20 +863,24 @@ public class HudManager {
 
                     //fury bar, left side of health bar
                     //-128
-                    entityData.append("\uF80C");
+                    //entityData.append("\uF80C");
+                    entityData.append(SpaceGlyph.width(-128));
                     //-20
-                    entityData.append("\uF809\uF804");
+                    //entityData.append("\uF809\uF804");
+                    entityData.append(SpaceGlyph.width(-20));
                     entityData.append(bossFuryBar(entity));
 
                     //cast bar, right side
                     //+16
-                    entityData.append("\uF829");
+                    //entityData.append("\uF829");
+                    entityData.append(SpaceGlyph.width(16));
                     entityData.append(bossCastBar(entity));
 
                     //-128
-                    entityData.append("\uF80C");
+                    //entityData.append("\uF80C");
                     //-16
-                    entityData.append("\uF809");
+                    //entityData.append("\uF809");
+                    entityData.append(SpaceGlyph.width(-144));
 
 
 
@@ -883,7 +915,8 @@ public class HudManager {
                     entityData.append(targetHealthBar(entity));
 
                     //-101
-                    entityData.append("\uF80B\uF80A\uF805");
+                    //entityData.append("\uF80B\uF80A\uF805");
+                    entityData.append(SpaceGlyph.width(-101));
 
                     int maxNameLength = 96;
                     String name = truncateName(entity.getName(), maxNameLength);
@@ -914,12 +947,14 @@ public class HudManager {
 
                     entityData.append(skinGrabber.getFace(player));
                     //+16 for alignment
-                    entityData.append("\uF829");
+                    //entityData.append("\uF829");
+                    entityData.append(SpaceGlyph.width(16));
 
                     entityData.append(targetHealthBar(player));
 
                     //-101
-                    entityData.append("\uF80B\uF80A\uF805");
+                    //entityData.append("\uF80B\uF80A\uF805");
+                    entityData.append(SpaceGlyph.width(-101));
 
                     int maxNameLength = 96;
                     String name = truncateName(entity.getName(), maxNameLength);
@@ -947,7 +982,8 @@ public class HudManager {
                 entityData.append(targetHealthBar(entity));
 
                 //-101
-                entityData.append("\uF80B\uF80A\uF805");
+                //entityData.append("\uF80B\uF80A\uF805");
+                entityData.append(SpaceGlyph.width(-101));
 
 
                 int maxNameLength = 96;
@@ -1063,7 +1099,8 @@ public class HudManager {
 
         healthBar.append(targetResourceBackground);
         //-104
-        healthBar.append("\uF80B\uF80A\uF808");
+        //healthBar.append("\uF80B\uF80A\uF808");
+        healthBar.append(SpaceGlyph.width(-104));
 
 
         //not going to check pvp info quite yet
@@ -1080,7 +1117,8 @@ public class HudManager {
         healthBar.append(ChatColor.RESET);
 
         //-104
-        healthBar.append("\uF80B\uF80A\uF808");
+        //healthBar.append("\uF80B\uF80A\uF808");
+        healthBar.append(SpaceGlyph.width(-104));
 
 
         double shield = statusEffectManager.getTotalShield(entity);
@@ -1137,9 +1175,10 @@ public class HudManager {
 
         healthBar.append(bossResourceBackground);
         //-128
-        healthBar.append("\uF80C");
+        //healthBar.append("\uF80C");
         //-27
-        healthBar.append("\uF809\uF808\uF803");
+        //healthBar.append("\uF809\uF808\uF803");
+        healthBar.append(SpaceGlyph.width(-155));
 
         healthBar.append(ChatColor.RED);
         //grab this from the indexer
@@ -1148,9 +1187,10 @@ public class HudManager {
         healthBar.append(ChatColor.RESET);
 
         //-128
-        healthBar.append("\uF80C");
+        //healthBar.append("\uF80C");
         //-27
-        healthBar.append("\uF809\uF808\uF803");
+        //healthBar.append("\uF809\uF808\uF803");
+        healthBar.append(SpaceGlyph.width(-155));
 
 
         double shield = statusEffectManager.getTotalShield(entity);
@@ -1276,9 +1316,10 @@ public class HudManager {
             if(entityBarData.containsKey(target.getUniqueId())){
 
                 //+256
-                builder.append("\uF82D");
+                //builder.append("\uF82D");
                 //+16
-                builder.append("\uF829");
+                //builder.append("\uF829");
+                builder.append(SpaceGlyph.width(272));
 
                 int width = statusEffectRenderer.getStatusWidth(target);
 
@@ -1286,7 +1327,8 @@ public class HudManager {
 
                 if(hasEffects){
                     //+17
-                    builder.append("\uF829\uF821");
+                    //builder.append("\uF829\uF821");
+                    builder.append(SpaceGlyph.width(17));
                 }
 
                 for (int i = 0; i < PIXELS.length; i++) {
@@ -1304,7 +1346,8 @@ public class HudManager {
 
                 if(hasEffects){
                     //+17
-                    builder.append("\uF829\uF821");
+                    //builder.append("\uF829\uF821");
+                    builder.append(SpaceGlyph.width(17));
                 }
 
                 builder.append(getTargetStatusEffects(target));
@@ -1342,10 +1385,14 @@ public class HudManager {
             builder2.append(skinGrabber.getTeamFace(player, 2));
             builder3.append(skinGrabber.getTeamFace(player, 3));
             //+16 for alignment
-            builder0.append("\uF829");
-            builder1.append("\uF829");
-            builder2.append("\uF829");
-            builder3.append("\uF829");
+            //builder0.append("\uF829");
+            //builder1.append("\uF829");
+            //builder2.append("\uF829");
+            //builder3.append("\uF829");
+            builder0.append(SpaceGlyph.width(16));
+            builder1.append(SpaceGlyph.width(16));
+            builder2.append(SpaceGlyph.width(16));
+            builder3.append(SpaceGlyph.width(16));
         }
 
         if(profileManager.getAnyProfile(entity).fakePlayer()){
@@ -1386,12 +1433,14 @@ public class HudManager {
 
         builder0.append(teamResourceBackground0);
         //-104
-        builder0.append("\uF80B\uF80A\uF808");
+        //builder0.append("\uF80B\uF80A\uF808");
+        builder0.append(SpaceGlyph.width(-104));
         builder0.append(ChatColor.GREEN);
         builder0.append(teamResource0[amount]);
         builder0.append(ChatColor.RESET);
         //-104
-        builder0.append("\uF80B\uF80A\uF808");
+        //builder0.append("\uF80B\uF80A\uF808");
+        builder0.append(SpaceGlyph.width(-104));
 
         double shield = statusEffectManager.getTotalShield(entity);
         double shieldRatio = shield/ actualMaxHealth;
@@ -1413,7 +1462,8 @@ public class HudManager {
         int maxNameLength = 101;
 
         //-101
-        builder0.append("\uF80B\uF80A\uF805");
+        //builder0.append("\uF80B\uF80A\uF805");
+        builder0.append(SpaceGlyph.width(-101));
         String nameString0 = getTeamNameString(name, entity.getUniqueId(), 0);
         builder0.append(nameString0);
         int width = stringRenderer.getWidthStringGlyph(nameString0);
@@ -1434,19 +1484,22 @@ public class HudManager {
 
         builder1.append(teamResourceBackground1);
         //-104
-        builder1.append("\uF80B\uF80A\uF808");
+        // builder1.append("\uF80B\uF80A\uF808");
+        builder1.append(SpaceGlyph.width(-104));
         builder1.append(ChatColor.GREEN);
         builder1.append(teamResource1[amount]);
         builder1.append(ChatColor.RESET);
         //-104
-        builder1.append("\uF80B\uF80A\uF808");
+        //builder1.append("\uF80B\uF80A\uF808");
+        builder1.append(SpaceGlyph.width(-104));
 
         builder1.append(ChatColor.WHITE);
         builder1.append(teamResource1[shieldAmount]);
 
 
         //-101
-        builder1.append("\uF80B\uF80A\uF805");
+        //builder1.append("\uF80B\uF80A\uF805");
+        builder1.append(SpaceGlyph.width(-101));
         String nameString1 = getTeamNameString(name, entity.getUniqueId(), 1);
         builder1.append(nameString1);
         width = stringRenderer.getWidthStringGlyph(nameString1);
@@ -1467,18 +1520,21 @@ public class HudManager {
 
         builder2.append(teamResourceBackground2);
         //-104
-        builder2.append("\uF80B\uF80A\uF808");
+        //builder2.append("\uF80B\uF80A\uF808");
+        builder2.append(SpaceGlyph.width(-104));
         builder2.append(ChatColor.GREEN);
         builder2.append(teamResource2[amount]);
         builder2.append(ChatColor.RESET);
         //-104
-        builder2.append("\uF80B\uF80A\uF808");
+        //builder2.append("\uF80B\uF80A\uF808");
+        builder2.append(SpaceGlyph.width(-104));
 
         builder2.append(ChatColor.WHITE);
         builder2.append(teamResource2[shieldAmount]);
 
         //-101
-        builder2.append("\uF80B\uF80A\uF805");
+        //builder2.append("\uF80B\uF80A\uF805");
+        builder2.append(SpaceGlyph.width(-101));
         String nameString2 = getTeamNameString(name, entity.getUniqueId(), 2);
         builder2.append(nameString2);
         width = stringRenderer.getWidthStringGlyph(nameString2);
@@ -1499,18 +1555,21 @@ public class HudManager {
 
         builder3.append(teamResourceBackground3);
         //-104
-        builder3.append("\uF80B\uF80A\uF808");
+        //builder3.append("\uF80B\uF80A\uF808");
+        builder3.append(SpaceGlyph.width(-104));
         builder3.append(ChatColor.GREEN);
         builder3.append(teamResource3[amount]);
         builder3.append(ChatColor.RESET);
         //-104
-        builder3.append("\uF80B\uF80A\uF808");
+        //builder3.append("\uF80B\uF80A\uF808");
+        builder3.append(SpaceGlyph.width(-104));
 
         builder3.append(ChatColor.WHITE);
         builder3.append(teamResource3[shieldAmount]);
 
         //-101
-        builder3.append("\uF80B\uF80A\uF805");
+        //builder3.append("\uF80B\uF80A\uF805");
+        builder3.append(SpaceGlyph.width(-101));
         String nameString3 = getTeamNameString(name, entity.getUniqueId(), 3);
         builder3.append(nameString3);
         width = stringRenderer.getWidthStringGlyph(nameString3);
@@ -1542,9 +1601,9 @@ public class HudManager {
         Profile playerProfile = profileManager.getAnyProfile(entity);
         PlayerClass playerClass = profileManager.getAnyProfile(entity).getPlayerClass();
 
-        builder0.append(playerClass.getColor());
-        builder1.append(playerClass.getColor());
-        builder2.append(playerClass.getColor());
+        builder0.append(ChatColor.of(playerClass.getColor()));
+        builder1.append(ChatColor.of(playerClass.getColor()));
+        builder2.append(ChatColor.of(playerClass.getColor()));
 
 
         double actualMaxHealth = playerProfile.getTotalHealth() + statusEffectManager.getHealthBuffAmount(entity);
@@ -1655,9 +1714,10 @@ public class HudManager {
 
             //temp comment out to see full thing
             //-512 space
-            teamData.append("\uF80E");
+            //teamData.append("\uF80E");
             //-100
-            teamData.append("\uF80B\uF80A\uF804");
+            //teamData.append("\uF80B\uF80A\uF804");
+            teamData.append(SpaceGlyph.width(-612));
 
             int slot = 0;
             for (LivingEntity member : mysticaParty) {
@@ -1690,9 +1750,10 @@ public class HudManager {
                 }
 
                 //-128
-                teamData.append("\uF80C");
+                //teamData.append("\uF80C");
                 //+7
-                teamData.append("\uF827");
+                //teamData.append("\uF827");
+                teamData.append(SpaceGlyph.width(-121));
 
             }
 
@@ -1703,9 +1764,10 @@ public class HudManager {
         StringBuilder offset = new StringBuilder();
 
         //-512 space
-        teamData.append("\uF80E");
+        //teamData.append("\uF80E");
         //-100space
-        teamData.append("\uF80B\uF80A\uF804");
+        //teamData.append("\uF80B\uF80A\uF804");
+        teamData.append(SpaceGlyph.width(-612));
 
         int slot = 0;
         for (LivingEntity member : mysticaParty) {
@@ -1751,12 +1813,14 @@ public class HudManager {
             }
 
             //-32
-            teamData.append("\uF80A");
+            //teamData.append("\uF80A");
+            teamData.append(SpaceGlyph.width(-32));
             teamData.append(skinGrabber.getSquadFace(memberPlayer, slot));
 
 
             //+8 for the face +1 for a space
-            teamData.append("\uF828\uF821");
+            //teamData.append("\uF828\uF821");
+            teamData.append(SpaceGlyph.width(9));
             String squadName = getSquadName(name, member.getUniqueId(), slot);
             teamData.append(squadName);
             int width = stringRenderer.getWidthStringGlyph(squadName);
@@ -1777,10 +1841,12 @@ public class HudManager {
 
             //between health bars
             //+4
-            teamData.append("\uF824");
+            //teamData.append("\uF824");
+            teamData.append(SpaceGlyph.width(4));
 
             //+36
-            offset.append("\uF82A\uF824");
+            //offset.append("\uF82A\uF824");
+            offset.append(SpaceGlyph.width(36));
 
 
             slot++;
@@ -1789,15 +1855,18 @@ public class HudManager {
             //idk why this is, but it works and prevents squad info from drifting
             if (slot >= 5) {
                 //-1
-                offset.append("\uF801");
+                //offset.append("\uF801");
+                offset.append(SpaceGlyph.width(-1));
             }
 
             if (slot == 3 || slot == 6) {
 
                 //-105
-                teamData.append("\uF80B\uF80A\uF808\uF801");
+                //teamData.append("\uF80B\uF80A\uF808\uF801");
+                teamData.append(SpaceGlyph.width(-105));
                 //-105
-                offset.append("\uF80B\uF80A\uF808\uF801");
+                //offset.append("\uF80B\uF80A\uF808\uF801");
+                offset.append(SpaceGlyph.width(-105));
             }
         }
 

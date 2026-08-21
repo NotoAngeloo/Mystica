@@ -11,6 +11,8 @@ import me.angeloo.mystica.Components.Creatures.CreaturesAndCharactersManager;
 import me.angeloo.mystica.Components.EntityBehavior.AggroManager;
 import me.angeloo.mystica.Components.EntityBehavior.AggroTick;
 import me.angeloo.mystica.Components.EntityBehavior.FakePlayerAiManager;
+import me.angeloo.mystica.Components.Items.Equipment.GearReader;
+import me.angeloo.mystica.Components.Items.MysticaItemFactory;
 import me.angeloo.mystica.Components.OldGuis.Equipment.EquipmentUpgradeManager;
 import me.angeloo.mystica.Components.Hud.BossCastingManager;
 import me.angeloo.mystica.Components.Hud.DamageIndicator.DamageHudManager;
@@ -23,7 +25,7 @@ import me.angeloo.mystica.Components.MysticaGui.Render.GuiRenderer;
 import me.angeloo.mystica.Components.MysticaGui.TestGuiCommand;
 import me.angeloo.mystica.Components.Parties.MysticaPartyManager;
 import me.angeloo.mystica.Components.ProfileComponents.ProfileManager;
-import me.angeloo.mystica.Components.ProfileComponents.StatCalculator;
+import me.angeloo.mystica.Components.ProfileComponents.ClassStatCalculator;
 import me.angeloo.mystica.Components.Quests.QuestManager;
 import me.angeloo.mystica.Tasks.DailyTick;
 import me.angeloo.mystica.Tasks.RezTick;
@@ -39,7 +41,6 @@ import me.angeloo.mystica.Utility.MechanicCircle.CircleCommand;
 import me.angeloo.mystica.Utility.ShapeRenderer.*;
 import me.angeloo.mystica.Utility.ShapeRenderer.Gradient.GradientRenderers;
 import me.angeloo.mystica.Utility.ShapeRenderer.Icon.ConstructedIconRenderer;
-import me.angeloo.mystica.Utility.ShapeRenderer.Icon.ConstructedIcons;
 import me.angeloo.mystica.Utility.ShapeRenderer.Text.*;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -47,15 +48,14 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.io.InputStream;
 import java.util.Map;
 
 public final class Mystica extends JavaPlugin{
 
     private static Mystica plugin;
+
+    private MysticaItemFactory mysticaItemFactory;
 
     private ProfileManager profileManager;
     private ProfileFileWriter profileFileWriter;
@@ -72,7 +72,7 @@ public final class Mystica extends JavaPlugin{
     private MysticaPartyManager mysticaPartyManager;
 
     private DailyData dailyData;
-    private PathingManager pathingManager;
+    //private PathingManager pathingManager;
 
     private BossManager bossManager;
 
@@ -109,7 +109,7 @@ public final class Mystica extends JavaPlugin{
 
     private FirstClearManager firstClearManager;
 
-    private StatCalculator statCalculator;
+    private ClassStatCalculator classStatCalculator;
 
     private EquipmentDisplayRenderer equipmentDisplayRenderer;
 
@@ -156,13 +156,16 @@ public final class Mystica extends JavaPlugin{
         layoutEngine = new LayoutEngine(charGlyphAtlas);
         stringRenderer = new StringRenderer();
 
-        pathingManager = new PathingManager(this);
-        pathingManager.createOrLoadFolder();
+        mysticaItemFactory = new MysticaItemFactory();
+
+
+        //pathingManager = new PathingManager(this);
+        //pathingManager.createOrLoadFolder();
 
         dailyData = new DailyData(this);
         dailyData.createOrLoadFolder();
 
-        statCalculator = new StatCalculator();
+        classStatCalculator = new ClassStatCalculator();
 
         profileFileWriter = new ProfileFileWriter(this);
 
@@ -257,7 +260,7 @@ public final class Mystica extends JavaPlugin{
         getCommand("MysticaEffect").setExecutor(new MysticaEffect(this));
         getCommand("StartFuryTimer").setExecutor(new StartFuryTimer(this));
         getCommand("Equipment").setExecutor(new Equipment(this));
-        getCommand("ClassSelect").setExecutor(new ClassSelectCommand(guiManager));
+        getCommand("ClassSelect").setExecutor(new ClassSelectCommand(this, guiManager));
         getCommand("GearSwap").setExecutor(new GearSwap());
         getCommand("ToggleImmunity").setExecutor(new ToggleImmunity(this));
         getCommand("Reforge").setExecutor(new Reforge(this));
@@ -375,7 +378,7 @@ public final class Mystica extends JavaPlugin{
         }
 
         profileManager.saveProfilesToConfig();
-        pathingManager.saveFolder();
+        //pathingManager.saveFolder();
         dailyData.saveFolder();
         creaturesAndCharactersManager.cancelSpawnTasks();
         Bukkit.getLogger().info("Mystica Disabled");
@@ -388,7 +391,9 @@ public final class Mystica extends JavaPlugin{
         return profileManager;
     }
 
-    public PathingManager getPathingManager(){return pathingManager;}
+    public MysticaItemFactory getMysticaItemFactory(){return mysticaItemFactory;}
+
+    //public PathingManager getPathingManager(){return pathingManager;}
 
     public ClassSetter getClassSetter(){
         return classSetter;
@@ -498,8 +503,8 @@ public final class Mystica extends JavaPlugin{
         return damageHudManager;
     }
 
-    public StatCalculator getStatCalculator(){
-        return statCalculator;
+    public ClassStatCalculator getStatCalculator(){
+        return classStatCalculator;
     }
 
     public EquipmentDisplayRenderer getEquipmentDisplayRenderer(){

@@ -44,7 +44,7 @@ public class ScoutPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.SCOUT_ICON,
+                ConstructedIcons.STAR_VOLLEY,
 
                 List.of(
                         SubClass.SCOUT.getDisplayName(),

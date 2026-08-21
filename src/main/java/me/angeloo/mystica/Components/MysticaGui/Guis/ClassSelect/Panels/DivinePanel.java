@@ -44,7 +44,7 @@ public class DivinePanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.DIVINE_ICON,
+                ConstructedIcons.REPRESENTATIVE,
 
                 List.of(
                         SubClass.DIVINE.getDisplayName(),

@@ -67,7 +67,7 @@ public class ElementalistPage extends GuiPage {
 
         context.drawIcon(6, 0, UiGlyphs.ASSASSIN_ICON);
 
-        context.drawIcon(6, 54, UiGlyphs.BUTTON_3x3);
+        context.drawIcon(6, 54, UiGlyphs.ELEMENTALIST_BUTTON_3x3);
 
         context.drawIcon(6, 126, UiGlyphs.MYSTIC_ICON);
 
@@ -259,6 +259,37 @@ public class ElementalistPage extends GuiPage {
                         session.setCurrentPage(gui.getMysticPage());
                         gui.setSelectedSubclass(null);
                         guiManager.refresh(p);
+                    }
+                }
+        );
+
+        button(
+                context,
+                new GuiButton(){
+                    @Override
+                    public int slot(){return 85;}
+
+                    @Override
+                    public Set<Integer> interactionSlots(){
+                        return Set.of(84,85,86);
+                    }
+
+                    @Override
+                    public Glyph glyph(){
+                        return UiGlyphs.BUTTON_1;
+                    }
+
+                    @Override
+                    public void click(
+                            Player p,
+                            GuiPage page,
+                            InventoryClickEvent event
+                    ){
+
+                        //set class
+                        gui.getClassSetter().setClass(p, PlayerClass.ELEMENTALIST);
+
+                        guiManager.close(p);
                     }
                 }
         );

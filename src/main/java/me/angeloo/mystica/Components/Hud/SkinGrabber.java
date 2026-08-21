@@ -1,5 +1,6 @@
 package me.angeloo.mystica.Components.Hud;
 
+import me.angeloo.mystica.Utility.ShapeRenderer.Space.SpaceGlyph;
 import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -55,7 +56,7 @@ public class SkinGrabber {
 
         if(skin == null){
             //-8 to not mess up alignment
-            faceMap.put(player.getUniqueId(), "\uE0B2" + "\uF808");
+            faceMap.put(player.getUniqueId(), "\uE0B2" + SpaceGlyph.width(-8));
             return;
         }
 
@@ -73,13 +74,14 @@ public class SkinGrabber {
                 face.append(currentUnicode);
                 face.append(ChatColor.RESET);
                 //-1
-                face.append("\uF801");
+                face.append(SpaceGlyph.width(-1));
+                //face.append("\uF801");
             }
 
 
             //-16
-            face.append("\uF809");
-
+            //face.append("\uF809");
+            face.append(SpaceGlyph.width(-16));
 
         }
 
@@ -115,11 +117,13 @@ public class SkinGrabber {
                         face.append(currentUnicode);
                         face.append(ChatColor.RESET);
                         //-1
-                        face.append("\uF801");
+                        face.append(SpaceGlyph.width(-1));
+                        //face.append("\uF801");
                     }
 
                     //-8
-                    face.append("\uF808");
+                    //face.append("\uF808");
+                    face.append(SpaceGlyph.width(-8));
 
                 }
 
@@ -139,12 +143,14 @@ public class SkinGrabber {
                         face.append(currentUnicode);
                         face.append(ChatColor.RESET);
                         //-1
-                        face.append("\uF801");
+                        //face.append("\uF801");
+                        face.append(SpaceGlyph.width(-1));
                     }
 
 
                     //-8
-                    face.append("\uF808");
+                    //face.append("\uF808");
+                    face.append(SpaceGlyph.width(-8));
 
 
                 }
@@ -164,12 +170,14 @@ public class SkinGrabber {
                         face.append(currentUnicode);
                         face.append(ChatColor.RESET);
                         //-1
-                        face.append("\uF801");
+                        //face.append("\uF801");
+                        face.append(SpaceGlyph.width(-1));
                     }
 
 
                     //-8
-                    face.append("\uF808");
+                    //face.append("\uF808");
+                    face.append(SpaceGlyph.width(-8));
 
 
                 }
@@ -200,10 +208,10 @@ public class SkinGrabber {
         if(skin == null){
             //have a default steve skin of different ascents
             //-16 not not mess with alignment
-            team0faceMap.put(player.getUniqueId(), "\uE14E" + "\uF809");
-            team1faceMap.put(player.getUniqueId(), "\uE179" + "\uF809");
-            team2faceMap.put(player.getUniqueId(), "\uE1A4" + "\uF809");
-            team3faceMap.put(player.getUniqueId(), "\uE1CF" + "\uF809");
+            team0faceMap.put(player.getUniqueId(), "\uE14E" + SpaceGlyph.width(-16));
+            team1faceMap.put(player.getUniqueId(), "\uE179" + SpaceGlyph.width(-16));
+            team2faceMap.put(player.getUniqueId(), "\uE1A4" + SpaceGlyph.width(-16));
+            team3faceMap.put(player.getUniqueId(), "\uE1CF" + SpaceGlyph.width(-16));
             return;
         }
 
@@ -225,12 +233,14 @@ public class SkinGrabber {
                         face.append(currentUnicode);
                         face.append(ChatColor.RESET);
                         //-1
-                        face.append("\uF801");
+                        //face.append("\uF801");
+                        face.append(SpaceGlyph.width(-1));
                     }
 
 
                     //-16
-                    face.append("\uF809");
+                    //face.append("\uF809");
+                    face.append(SpaceGlyph.width(-16));
 
 
                 }
@@ -250,12 +260,14 @@ public class SkinGrabber {
                         face.append(currentUnicode);
                         face.append(ChatColor.RESET);
                         //-1
-                        face.append("\uF801");
+                        //face.append("\uF801");
+                        face.append(SpaceGlyph.width(-1));
                     }
 
 
                     //-16
-                    face.append("\uF809");
+                    //face.append("\uF809");
+                    face.append(SpaceGlyph.width(-16));
 
                 }
 
@@ -274,12 +286,14 @@ public class SkinGrabber {
                         face.append(currentUnicode);
                         face.append(ChatColor.RESET);
                         //-1
-                        face.append("\uF801");
+                        //face.append("\uF801");
+                        face.append(SpaceGlyph.width(-1));
                     }
 
 
                     //-16
-                    face.append("\uF809");
+                    //face.append("\uF809");
+                    face.append(SpaceGlyph.width(-16));
 
 
                 }
@@ -299,12 +313,14 @@ public class SkinGrabber {
                         face.append(currentUnicode);
                         face.append(ChatColor.RESET);
                         //-1
-                        face.append("\uF801");
+                        //face.append("\uF801");
+                        face.append(SpaceGlyph.width(-1));
                     }
 
 
                     //-16
-                    face.append("\uF809");
+                    //face.append("\uF809");
+                    face.append(SpaceGlyph.width(-16));
 
 
                 }

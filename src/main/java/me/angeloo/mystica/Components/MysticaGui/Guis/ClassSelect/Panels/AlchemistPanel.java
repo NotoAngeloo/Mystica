@@ -44,7 +44,7 @@ public class AlchemistPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.ALCHEMIST_ICON,
+                ConstructedIcons.WICKED_CONCOCTION,
 
                 List.of(
                         SubClass.ALCHEMIST.getDisplayName(),

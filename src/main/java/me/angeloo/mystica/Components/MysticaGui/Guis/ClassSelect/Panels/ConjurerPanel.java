@@ -44,7 +44,7 @@ public class ConjurerPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.CONJURER_ICON,
+                ConstructedIcons.CONJURING_FORCE,
 
                 List.of(
                         SubClass.CONJURER.getDisplayName(),

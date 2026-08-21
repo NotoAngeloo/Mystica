@@ -71,7 +71,7 @@ public class MysticPage extends GuiPage{
 
         context.drawIcon(6, 0, UiGlyphs.ELEMENTALIST_ICON);
 
-        context.drawIcon(6, 54, UiGlyphs.BUTTON_3x3);
+        context.drawIcon(6, 54, UiGlyphs.MYSTIC_BUTTON_3x3);
 
         context.drawIcon(6, 126, UiGlyphs.PALADIN_ICON);
 
@@ -302,6 +302,37 @@ public class MysticPage extends GuiPage{
                         session.setCurrentPage(gui.getPaladinPage());
                         gui.setSelectedSubclass(null);
                         guiManager.refresh(p);
+                    }
+                }
+        );
+
+        button(
+                context,
+                new GuiButton(){
+                    @Override
+                    public int slot(){return 85;}
+
+                    @Override
+                    public Set<Integer> interactionSlots(){
+                        return Set.of(84,85,86);
+                    }
+
+                    @Override
+                    public Glyph glyph(){
+                        return UiGlyphs.BUTTON_1;
+                    }
+
+                    @Override
+                    public void click(
+                            Player p,
+                            GuiPage page,
+                            InventoryClickEvent event
+                    ){
+
+                        //set class
+                        gui.getClassSetter().setClass(p, PlayerClass.MYSTIC);
+
+                        guiManager.close(p);
                     }
                 }
         );

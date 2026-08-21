@@ -1,24 +1,5 @@
 package me.angeloo.mystica.Components.Items;
 
-import com.google.gson.Gson;
-import me.angeloo.mystica.Mystica;
-import me.angeloo.mystica.Utility.EquipmentSlot;
-import net.md_5.bungee.api.ChatColor;
-import org.bukkit.Material;
-
-import org.bukkit.NamespacedKey;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataType;
-
-import java.awt.*;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import static me.angeloo.mystica.Mystica.*;
-
 /*public class UnidentifiedItem extends MysticaItem{
 
 

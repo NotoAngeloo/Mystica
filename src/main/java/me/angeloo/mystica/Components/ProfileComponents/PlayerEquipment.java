@@ -1,5 +1,6 @@
 package me.angeloo.mystica.Components.ProfileComponents;
 
+import me.angeloo.mystica.Components.Items.Equipment.EquipmentType;
 import me.angeloo.mystica.Components.Items.Equipment.MysticaEquipment;
 
 public class PlayerEquipment {
@@ -17,6 +18,29 @@ public class PlayerEquipment {
     /*public void setEquipment(MysticaEquipment[] equipment) {
         this.equipment = equipment;
     }*/
+
+    public MysticaEquipment getSlot(EquipmentType type){
+
+        switch (type){
+            case HEAD -> {
+                return getHelmet();
+            }
+            case LEGS -> {
+                return getLeggings();
+            }
+            case CHEST -> {
+                return getChestPlate();
+            }
+            case BOOTS -> {
+                return getBoots();
+            }
+            case WEAPON -> {
+                return getWeapon();
+            }
+        }
+
+        throw new IllegalArgumentException("Invalid equipment slot");
+    }
 
     public MysticaEquipment getWeapon(){
         return equipment[0];

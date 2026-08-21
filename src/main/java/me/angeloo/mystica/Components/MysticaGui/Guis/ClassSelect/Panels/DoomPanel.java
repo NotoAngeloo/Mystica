@@ -44,7 +44,7 @@ public class DoomPanel extends GuiPanel {
                 180,
                 -32,
 
-                ConstructedIcons.DOOM_ICON,
+                ConstructedIcons.ANNIHILATION,
 
                 List.of(
                         SubClass.DOOM.getDisplayName(),

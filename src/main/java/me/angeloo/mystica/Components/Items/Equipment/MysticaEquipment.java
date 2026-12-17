@@ -5,10 +5,11 @@ import me.angeloo.mystica.Components.Items.Equipment.Rolls.EquipmentRollGenerato
 import me.angeloo.mystica.Components.Items.Equipment.Rolls.SkillRoll;
 import me.angeloo.mystica.Components.Items.ItemRarity;
 import me.angeloo.mystica.Components.Items.MysticaItem;
+import me.angeloo.mystica.Components.Items.MysticaItems;
 import me.angeloo.mystica.Components.MysticaGui.DrawCommand.DrawIconCommand.ConstructedIcon;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
-import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 
@@ -125,6 +126,65 @@ public final class MysticaEquipment extends MysticaItem {
         }
 
         return map;
+    }
+
+    public static MysticaEquipment deserialize(ConfigurationSection section){
+
+        String identifier = section.getString("identifier");
+
+        if(identifier == null){
+            throw new IllegalArgumentException("equipment missing identifier");
+        }
+
+        MysticaItems item = MysticaItems.valueOf(identifier.toUpperCase());
+
+        int level = section.getInt("level");
+        int tier = section.getInt("tier");
+
+        List<StatType> statRolls = new ArrayList<>();
+
+        String highStat = section.getString("high_stat");
+        String lowStat = section.getString("low_stat");
+
+        if(highStat != null){
+            statRolls.add(StatType.valueOf(highStat));
+        }
+
+        if(lowStat != null){
+            statRolls.add(StatType.valueOf(lowStat));
+        }
+
+        List<SkillRoll> skillRolls = new ArrayList<>();
+
+        for (int skillId = 1; skillId <= 8; skillId++) {
+
+            String key = "skill_" + skillId;
+
+            if (!section.contains(key)) {
+                continue;
+            }
+
+            skillRolls.add(
+                    new SkillRoll(
+                            skillId,
+                            section.getInt(key)
+                    )
+            );
+        }
+
+        return new MysticaEquipment(
+                item.getIdentifier(),
+                item.getName(),
+                item.getItemRarity(),
+                item.getIcon(),
+                item.getPlayerClass(),
+                item.getEquipmentType(),
+                level,
+                tier,
+                statRolls,
+                skillRolls
+        );
+
     }
 }
 

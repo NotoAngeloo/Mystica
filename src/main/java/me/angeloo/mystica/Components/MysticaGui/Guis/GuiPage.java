@@ -1,5 +1,6 @@
 package me.angeloo.mystica.Components.MysticaGui.Guis;
 
+import me.angeloo.mystica.Components.DialogGui.Context.DialogRenderContext;
 import me.angeloo.mystica.Components.MysticaGui.GuiButton;
 import me.angeloo.mystica.Components.MysticaGui.Render.GuiRenderContext;
 import org.bukkit.entity.Player;
@@ -53,6 +54,11 @@ public abstract class GuiPage {
     protected abstract void build(
             Player player,
             GuiRenderContext context
+    );
+
+    protected abstract void build(
+            Player player,
+            DialogRenderContext context
     );
 
     /*

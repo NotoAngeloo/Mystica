@@ -1,8 +1,16 @@
 package me.angeloo.mystica.Components.MysticaGui;
 
+import io.papermc.paper.dialog.Dialog;
+import io.papermc.paper.registry.data.dialog.DialogBase;
+import io.papermc.paper.registry.data.dialog.body.DialogBody;
+import io.papermc.paper.registry.data.dialog.type.DialogType;
+import me.angeloo.mystica.Components.DialogGui.DialogGui;
+import me.angeloo.mystica.Components.DialogGui.Page.DialogPage;
+import me.angeloo.mystica.Components.DialogGui.Session.DialogSession;
 import me.angeloo.mystica.Components.MysticaGui.Guis.GuiPage;
 import me.angeloo.mystica.Components.MysticaGui.Render.GuiRenderResult;
 import me.angeloo.mystica.Components.MysticaGui.Render.GuiRenderer;
+import net.kyori.adventure.text.Component;
 import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -14,12 +22,14 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 public class GuiManager{
 
     private final Map<UUID, GuiSession> sessions = new HashMap<>();
+    private final Map<UUID, DialogSession> dialogSessions = new HashMap<>();
 
     private final GuiRenderer renderer;
 
@@ -63,6 +73,7 @@ public class GuiManager{
          * Register session
          */
 
+        dialogSessions.remove(player.getUniqueId());
         sessions.put(
                 player.getUniqueId(),
                 session
@@ -119,6 +130,51 @@ public class GuiManager{
         player.openInventory(
                 inventory
         );
+    }
+
+    public void open(Player player, DialogGui gui){
+        close(player);
+
+        DialogPage initialPage = gui.getInitialPage();
+
+        DialogSession session = new DialogSession(gui, initialPage);
+
+        sessions.remove(player.getUniqueId());
+        dialogSessions.put(player.getUniqueId(), session);
+
+        GuiRenderResult result = renderer.render(player, session);
+
+
+        //render result part of dialog itself rather than title so it moves with the rest
+
+        Dialog dialog = Dialog.create(builder -> builder
+                .empty()
+                .base(
+                        DialogBase.builder(Component.text(""))
+                        .body(
+                                List.of(
+                                DialogBody.plainMessage(
+                                        Component.text(
+                                                result.title()
+                                        )
+                                )
+                        )
+                        )
+                        .build())
+                .type(DialogType.multiAction(
+                        gui.getButtonPattern().toPaperButtons(),
+                        null,
+                        gui.getButtonPattern().getColumns()
+                ))
+        );
+
+
+        session.setLastRender(result);
+
+        session.clearDirty();
+
+
+        player.showDialog(dialog);
     }
 
     /*

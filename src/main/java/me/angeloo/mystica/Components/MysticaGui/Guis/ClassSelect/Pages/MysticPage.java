@@ -2,12 +2,13 @@ package me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Pages;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
+import me.angeloo.mystica.Components.DialogGui.Context.DialogRenderContext;
 import me.angeloo.mystica.Components.MysticaGui.Font.Glyph;
 import me.angeloo.mystica.Components.MysticaGui.Font.UiGlyphs;
 import me.angeloo.mystica.Components.MysticaGui.GuiButton;
 import me.angeloo.mystica.Components.MysticaGui.GuiManager;
 import me.angeloo.mystica.Components.MysticaGui.GuiSession;
-import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelect;
+import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelectGui;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.ArcanePanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.ChaosPanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.ShepardPanel;
@@ -21,7 +22,7 @@ import java.util.Set;
 
 public class MysticPage extends GuiPage{
 
-    private final ClassSelect gui;
+    private final ClassSelectGui gui;
 
     private final GuiManager guiManager;
 
@@ -30,7 +31,7 @@ public class MysticPage extends GuiPage{
     private final ChaosPanel chaosPanel;
 
     public MysticPage(
-            ClassSelect gui,
+            ClassSelectGui gui,
             GuiManager guiManager
     ) {
 
@@ -332,7 +333,7 @@ public class MysticPage extends GuiPage{
                         //set class
                         gui.getClassSetter().setClass(p, PlayerClass.MYSTIC);
 
-                        guiManager.close(p);
+                        p.closeInventory();
                     }
                 }
         );
@@ -348,6 +349,11 @@ public class MysticPage extends GuiPage{
         if(chaosPanel.isVisible(player)){
             chaosPanel.build(player, context);
         }
+    }
+
+    @Override
+    protected void build(Player player, DialogRenderContext context) {
+
     }
 
 }

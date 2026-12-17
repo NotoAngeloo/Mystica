@@ -1,8 +1,8 @@
 package me.angeloo.mystica.Components.Commands;
 
+import me.angeloo.mystica.Components.DialogGui.Guis.ClassSelect.ClassSelectGui;
 import me.angeloo.mystica.Components.MysticaGui.GuiManager;
 
-import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelect;
 import me.angeloo.mystica.Mystica;
 import me.angeloo.mystica.Utility.ClassSetter;
 import org.bukkit.Bukkit;
@@ -59,7 +59,9 @@ public class ClassSelectCommand implements CommandExecutor {
         }
 
         if(player != null){
-            guiManager.open(player, new ClassSelect(classSetter, guiManager));
+            //guiManager.open(player, new ClassSelectGui(classSetter, guiManager));
+
+            guiManager.open(player, new ClassSelectGui(classSetter, guiManager));
         }
 
 

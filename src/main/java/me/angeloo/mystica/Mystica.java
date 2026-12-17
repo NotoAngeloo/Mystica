@@ -8,6 +8,7 @@ import me.angeloo.mystica.Components.CombatSystem.BuffsAndDebuffs.StatusEffectMa
 import me.angeloo.mystica.Components.CombatSystem.*;
 import me.angeloo.mystica.Components.Commands.*;
 import me.angeloo.mystica.Components.Creatures.CreaturesAndCharactersManager;
+import me.angeloo.mystica.Components.DialogGui.DialogGui;
 import me.angeloo.mystica.Components.EntityBehavior.AggroManager;
 import me.angeloo.mystica.Components.EntityBehavior.AggroTick;
 import me.angeloo.mystica.Components.EntityBehavior.FakePlayerAiManager;
@@ -64,6 +65,8 @@ public final class Mystica extends JavaPlugin{
     private StringRenderer stringRenderer;
     private GradientRenderers gradientRenderers;
     private ConstructedIconRenderer constructedIconRenderer;
+
+    private DialogGui dialogGui;
 
     private CreaturesAndCharactersManager creaturesAndCharactersManager;
 
@@ -157,7 +160,6 @@ public final class Mystica extends JavaPlugin{
         stringRenderer = new StringRenderer();
 
         mysticaItemFactory = new MysticaItemFactory();
-
 
         //pathingManager = new PathingManager(this);
         //pathingManager.createOrLoadFolder();
@@ -259,13 +261,15 @@ public final class Mystica extends JavaPlugin{
         getCommand("MysticaDamage").setExecutor(new MysticaDamage(this));
         getCommand("MysticaEffect").setExecutor(new MysticaEffect(this));
         getCommand("StartFuryTimer").setExecutor(new StartFuryTimer(this));
-        getCommand("Equipment").setExecutor(new Equipment(this));
+
+        getCommand("Equipment").setExecutor(new EquipmentCommand(this, guiManager));
         getCommand("ClassSelect").setExecutor(new ClassSelectCommand(this, guiManager));
+
         getCommand("GearSwap").setExecutor(new GearSwap());
         getCommand("ToggleImmunity").setExecutor(new ToggleImmunity(this));
         getCommand("Reforge").setExecutor(new Reforge(this));
         getCommand("Refine").setExecutor(new Refine(this));
-        getCommand("Upgrade").setExecutor(new Upgrade(this));
+        getCommand("Upgrade").setExecutor(new Upgrade());
         getCommand("Identify").setExecutor(new Identify(this));
         getCommand("ManualSave").setExecutor(new ManualSave(this));
         getCommand("DeleteProfile").setExecutor(new DeleteProfile(this));
@@ -516,4 +520,6 @@ public final class Mystica extends JavaPlugin{
     }
 
     public ConstructedIconRenderer getConstructedIconRenderer(){return constructedIconRenderer;}
+
+
 }

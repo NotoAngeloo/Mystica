@@ -9,7 +9,7 @@ import me.angeloo.mystica.Components.MysticaGui.Guis.GuiPage;
 import me.angeloo.mystica.Utility.ClassSetter;
 
 
-public class ClassSelect extends Gui {
+public class ClassSelectGui extends Gui {
 
     private final ClassSetter classSetter;
 
@@ -23,7 +23,7 @@ public class ClassSelect extends Gui {
 
     private SubClass selectedSubclass;
 
-    public ClassSelect(ClassSetter classSetter, GuiManager manager){
+    public ClassSelectGui(ClassSetter classSetter, GuiManager manager){
 
         this.classSetter = classSetter;
 

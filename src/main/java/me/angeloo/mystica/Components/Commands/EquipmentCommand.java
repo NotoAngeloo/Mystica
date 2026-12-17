@@ -1,5 +1,7 @@
 package me.angeloo.mystica.Components.Commands;
 
+import me.angeloo.mystica.Components.MysticaGui.GuiManager;
+//import me.angeloo.mystica.Components.MysticaGui.Guis.Equipment.EquipmentGui;
 import me.angeloo.mystica.Components.ProfileComponents.ProfileManager;
 import me.angeloo.mystica.Mystica;
 import org.bukkit.command.Command;
@@ -8,14 +10,16 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-public class Equipment implements CommandExecutor {
+public class EquipmentCommand implements CommandExecutor {
 
-    //private final EquipmentInventory equipmentInventory;
     private final ProfileManager profileManager;
+    private final GuiManager guiManager;
 
-    public Equipment(Mystica main){
+    public EquipmentCommand(Mystica main, GuiManager guiManager){
+        this.profileManager = main.getProfileManager();
+        this.guiManager = guiManager;
         //equipmentInventory = main.getEquipmentInventory();
-        profileManager = main.getProfileManager();
+
     }
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args){
@@ -33,6 +37,7 @@ public class Equipment implements CommandExecutor {
         }
 
         //equipmentInventory.openEquipmentInventory(player);
+        //guiManager.open(player, new EquipmentGui(guiManager));
 
 
         return true;

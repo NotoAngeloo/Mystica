@@ -1,14 +1,7 @@
 package me.angeloo.mystica.Components.Items;
 
-import me.angeloo.mystica.Components.Items.Equipment.EquipmentType;
-import me.angeloo.mystica.Components.Items.Equipment.MysticaEquipment;
-import me.angeloo.mystica.Components.Items.Equipment.MysticaEquipmentIdentifier;
-import me.angeloo.mystica.Components.Items.Equipment.ParsedEquipmentIdentifier;
-import me.angeloo.mystica.Components.MysticaGui.DrawCommand.DrawIconCommand.ConstructedIcon;
-import me.angeloo.mystica.Utility.ShapeRenderer.Icon.ConstructedIcons;
 
-import java.util.HashMap;
-import java.util.Map;
+import me.angeloo.mystica.Components.Items.Equipment.MysticaEquipment;
 
 public class MysticaItemFactory {
 
@@ -17,16 +10,14 @@ public class MysticaItemFactory {
 
         MysticaItems item = MysticaItems.valueOf(identifier.toUpperCase());
 
-        ParsedEquipmentIdentifier parsed = MysticaEquipmentIdentifier.parse(identifier);
-
 
         return new MysticaEquipment(
                 item.getIdentifier(),
                 item.getName(),
-                parsed.rarity(),
+                item.getItemRarity(),
                 item.getIcon(),
-                parsed.playerClass(),
-                parsed.type(),
+                item.getPlayerClass(),
+                item.getEquipmentType(),
                 1,
                 1
 

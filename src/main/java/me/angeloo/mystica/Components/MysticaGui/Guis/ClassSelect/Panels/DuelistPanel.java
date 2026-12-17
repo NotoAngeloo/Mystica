@@ -2,8 +2,9 @@ package me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
+import me.angeloo.mystica.Components.DialogGui.Context.DialogRenderContext;
 import me.angeloo.mystica.Components.MysticaGui.DrawCommand.ContainerCommand.CardStyle;
-import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelect;
+import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelectGui;
 import me.angeloo.mystica.Components.MysticaGui.Guis.GuiPanel;
 import me.angeloo.mystica.Components.MysticaGui.Render.GuiRenderContext;
 import me.angeloo.mystica.Utility.ShapeRenderer.Gradient.GradientDirection;
@@ -16,9 +17,9 @@ import java.util.List;
 
 public class DuelistPanel extends GuiPanel {
 
-    private final ClassSelect gui;
+    private final ClassSelectGui gui;
 
-    public DuelistPanel(ClassSelect gui){
+    public DuelistPanel(ClassSelectGui gui){
         this.gui = gui;
     }
 
@@ -36,6 +37,11 @@ public class DuelistPanel extends GuiPanel {
     public void build(Player player, GuiRenderContext context){
 
         drawContent(context);
+
+    }
+
+    @Override
+    public void build(Player player, DialogRenderContext context) {
 
     }
 

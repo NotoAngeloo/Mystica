@@ -2,12 +2,13 @@ package me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Pages;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
+import me.angeloo.mystica.Components.DialogGui.Context.DialogRenderContext;
 import me.angeloo.mystica.Components.MysticaGui.Font.Glyph;
 import me.angeloo.mystica.Components.MysticaGui.Font.UiGlyphs;
 import me.angeloo.mystica.Components.MysticaGui.GuiButton;
 import me.angeloo.mystica.Components.MysticaGui.GuiManager;
 import me.angeloo.mystica.Components.MysticaGui.GuiSession;
-import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelect;
+import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelectGui;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.ExecutionerPanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.GladiatorPanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.GuiPage;
@@ -20,7 +21,7 @@ import java.util.Set;
 
 public class WarriorPage extends GuiPage {
 
-    private final ClassSelect gui;
+    private final ClassSelectGui gui;
 
     private final GuiManager guiManager;
 
@@ -28,7 +29,7 @@ public class WarriorPage extends GuiPage {
     private final ExecutionerPanel executionerPanel;
 
     public WarriorPage(
-            ClassSelect gui,
+            ClassSelectGui gui,
             GuiManager guiManager
     ) {
 
@@ -288,7 +289,7 @@ public class WarriorPage extends GuiPage {
                         //set class
                         gui.getClassSetter().setClass(p, PlayerClass.WARRIOR);
 
-                        guiManager.close(p);
+                        p.closeInventory();
                     }
                 }
         );
@@ -300,6 +301,11 @@ public class WarriorPage extends GuiPage {
         if(executionerPanel.isVisible(player)){
             executionerPanel.build(player, context);
         }
+    }
+
+    @Override
+    protected void build(Player player, DialogRenderContext context) {
+
     }
 
 }

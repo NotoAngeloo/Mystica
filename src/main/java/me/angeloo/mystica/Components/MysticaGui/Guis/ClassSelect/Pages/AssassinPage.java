@@ -2,12 +2,13 @@ package me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Pages;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
+import me.angeloo.mystica.Components.DialogGui.Context.DialogRenderContext;
 import me.angeloo.mystica.Components.MysticaGui.Font.Glyph;
 import me.angeloo.mystica.Components.MysticaGui.Font.UiGlyphs;
 import me.angeloo.mystica.Components.MysticaGui.GuiButton;
 import me.angeloo.mystica.Components.MysticaGui.GuiManager;
 import me.angeloo.mystica.Components.MysticaGui.GuiSession;
-import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelect;
+import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelectGui;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.AlchemistPanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.DuelistPanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.GuiPage;
@@ -20,7 +21,7 @@ import java.util.Set;
 
 public class AssassinPage extends GuiPage {
 
-    private final ClassSelect gui;
+    private final ClassSelectGui gui;
 
     private final GuiManager guiManager;
 
@@ -28,7 +29,7 @@ public class AssassinPage extends GuiPage {
     private final AlchemistPanel alchemistPanel;
 
     public AssassinPage(
-            ClassSelect gui,
+            ClassSelectGui gui,
             GuiManager guiManager
     ) {
 
@@ -303,7 +304,7 @@ public class AssassinPage extends GuiPage {
                         //set class
                         gui.getClassSetter().setClass(p, PlayerClass.ASSASSIN);
 
-                        guiManager.close(p);
+                        p.closeInventory();
                     }
                 }
         );
@@ -315,6 +316,11 @@ public class AssassinPage extends GuiPage {
         if(alchemistPanel.isVisible(player)){
             alchemistPanel.build(player, context);
         }
+    }
+
+    @Override
+    protected void build(Player player, DialogRenderContext context) {
+
     }
 
 }

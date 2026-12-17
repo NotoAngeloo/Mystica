@@ -129,7 +129,7 @@ public class ConjuringForce extends BaseAbility {
                     double y3 = start.getY() + 1;
                     double z3 = start.getZ() + (4 * Math.sin(angle));
                     Location loc = new Location(start.getWorld(), x3, y3, z3);
-                    caster.getWorld().spawnParticle(Particle.SPELL_WITCH, loc, 1,0, 0, 0, 0);
+                    caster.getWorld().spawnParticle(Particle.END_ROD, loc, 1,0, 0, 0, 0);
                 }
 
 

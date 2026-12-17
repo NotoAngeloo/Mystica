@@ -236,7 +236,7 @@ public class BlessedArrow extends BaseAbility {
     //TODO: something with the new resource system instead of health
     private void restoreHealthToAlly(LivingEntity target, double amount, LivingEntity caster){
 
-        target.getWorld().spawnParticle(Particle.DRIP_WATER, target.getLocation(), 50, .5, 1, .5, 0);
+        target.getWorld().spawnParticle(Particle.DRIPPING_WATER, target.getLocation(), 50, .5, 1, .5, 0);
 
         changeResourceHandler.addHealthToEntity(target, amount, caster, false);
     }

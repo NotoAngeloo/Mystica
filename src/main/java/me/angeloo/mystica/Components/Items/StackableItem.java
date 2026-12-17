@@ -1,86 +1,68 @@
 package me.angeloo.mystica.Components.Items;
 
 
-import com.google.gson.Gson;
-import me.angeloo.mystica.Mystica;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataType;
+import me.angeloo.mystica.Components.MysticaGui.DrawCommand.DrawIconCommand.ConstructedIcon;
+import org.bukkit.configuration.ConfigurationSection;
 
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
-/*public abstract class StackableItem extends MysticaItem{
 
-    protected int amount;
+public final class StackableItem extends MysticaItem{
 
-    public StackableItem(int amount){
+    private final int amount;
+
+    public StackableItem(
+            String identifier,
+            String name,
+            ItemRarity rarity,
+            ConstructedIcon icon,
+            int amount
+    ){
+        super(identifier, name, rarity, icon);
 
         this.amount = amount;
+
     }
 
-    public abstract Material getBaseMaterial();
-    public abstract List<String> getLore();
-    public abstract String getDisplayName();
-    public abstract int getCustomModelData();
-
-    @Override
-    public MysticaItemFormat format() {
-        return MysticaItemFormat.STACKABLE;
-    }
-
-    public int getAmount() {
+    public int getAmount(){
         return amount;
     }
 
-    public void setAmount(int amount) {
-        this.amount = amount;
-    }
-
-    public ItemStack build(){
-        ItemStack item = new ItemStack(getBaseMaterial());
-        ItemMeta meta = item.getItemMeta();
-
-        if(meta == null){
-            return item;
-        }
-
-        int amount = this.amount;
-
-        if(amount > 64){
-            amount = 64;
-        }
-
-        item.setAmount(amount);
-
-        meta.setDisplayName(getDisplayName());
-
-        meta.setLore(getLore());
-
-        meta.setCustomModelData(getCustomModelData());
-
-        NamespacedKey key = new NamespacedKey(Mystica.getPlugin(), "stackable_data");
-        Gson gson = new Gson();
-        String json = gson.toJson(this);
-        meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, json);
-
-        item.setItemMeta(meta);
-
-        return item;
-    }
 
     @Override
     public Map<String, Object> serialize(){
-        Map<String, Object> map = new HashMap<>();
-        map.put("identifier",identifier());
-        map.put("format", format().name());
-        map.put("amount",this.amount);
+
+        Map<String, Object> map = super.serialize();
+
+        //slot and class derived from identifier
+
+        map.put("amount", amount);
 
         return map;
     }
 
+    public static StackableItem deserialize(ConfigurationSection section){
+        String identifier =
+                section.getString("identifier");
 
-}*/
+        if (identifier == null) {
+            throw new IllegalArgumentException(
+                    "Stackable item is missing an identifier"
+            );
+        }
+
+        int amount = section.getInt("amount", 1);
+
+        MysticaItems item = MysticaItems.valueOf(identifier.toUpperCase());
+
+        return new StackableItem(
+                item.getIdentifier(),
+                item.getName(),
+                item.getItemRarity(),
+                item.getIcon(),
+                amount
+        );
+
+    }
+
+}

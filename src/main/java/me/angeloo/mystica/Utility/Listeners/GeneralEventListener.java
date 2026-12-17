@@ -185,7 +185,7 @@ public class GeneralEventListener implements Listener {
 
         if (!profileManager.getPlayerNameMap().containsKey(player.getName())) {
 
-            AttributeInstance maxHealthAttribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+            AttributeInstance maxHealthAttribute = player.getAttribute(Attribute.MAX_HEALTH);
             assert maxHealthAttribute != null;
 
             if (maxHealthAttribute.getBaseValue() != 20) {

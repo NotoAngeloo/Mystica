@@ -156,7 +156,7 @@ public class SpiritualAttack extends BaseAbility {
                     double z = current.getZ() + (2 * Math.sin(angle));
                     Location loc = new Location(target.getWorld(), x, (current.add(0,2,0).getY()), z);
 
-                    caster.getWorld().spawnParticle(Particle.SPELL_WITCH, loc, 1,0, 0, 0, 0);
+                    caster.getWorld().spawnParticle(Particle.WITCH, loc, 1,0, 0, 0, 0);
                 }
 
                 if (distance <= 1) {

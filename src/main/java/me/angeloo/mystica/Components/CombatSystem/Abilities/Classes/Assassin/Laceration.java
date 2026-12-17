@@ -112,7 +112,7 @@ public class Laceration extends BaseAbility {
         }
 
 
-        caster.getWorld().spawnParticle(Particle.REDSTONE, targetLoc, 50, .5, 1, .5, 1, new Particle.DustOptions(Color.RED, 1.0f));
+        caster.getWorld().spawnParticle(Particle.CRIT, targetLoc, 50, .5, 1, .5, 1, new Particle.DustOptions(Color.RED, 1.0f));
 
         double bleedDamage = getBleedDamage(caster);
 

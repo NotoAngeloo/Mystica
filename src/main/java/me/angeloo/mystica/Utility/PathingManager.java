@@ -409,13 +409,13 @@ public class PathingManager {
         for(Location nearbyLocation : nearby){
 
             if(playerPath.contains(nearbyLocation)){
-                player.spawnParticle(Particle.REDSTONE, nearbyLocation.add(0,1,0), 20, .1, .1, .1, 0, new DustOptions(Color.ORANGE, 2.0F));
+                player.spawnParticle(Particle.CRIT, nearbyLocation.add(0,1,0), 20, .1, .1, .1, 0, new DustOptions(Color.ORANGE, 2.0F));
             }
         }
 
         if(distancePlayerDestination <= 20){
             for(double i = 0; i < 20; i+=.5){
-                player.spawnParticle(Particle.REDSTONE, destinations.get(player.getUniqueId()).clone().add(0,i,0), 20, .1, .1, .1, 0, new DustOptions(Color.GREEN, 2.0F));
+                player.spawnParticle(Particle.CRIT, destinations.get(player.getUniqueId()).clone().add(0,i,0), 20, .1, .1, .1, 0, new DustOptions(Color.GREEN, 2.0F));
             }
         }
     }
@@ -444,7 +444,7 @@ public class PathingManager {
 
         for(Location nearbyLocation : nearby){
             if(paths.contains(nearbyLocation)){
-                player.spawnParticle(Particle.REDSTONE, nearbyLocation.add(0,1,0), 20, .1, .1, .1, 0, new DustOptions(Color.ORANGE, 2.0F));
+                player.spawnParticle(Particle.CRIT, nearbyLocation.add(0,1,0), 20, .1, .1, .1, 0, new DustOptions(Color.ORANGE, 2.0F));
             }
         }
 

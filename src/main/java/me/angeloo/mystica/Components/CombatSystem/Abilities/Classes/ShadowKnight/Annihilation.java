@@ -174,7 +174,7 @@ public class Annihilation extends BaseAbility {
                 }
 
                 if(pLoc != null){
-                    caster.getWorld().spawnParticle(Particle.SPELL_WITCH, pLoc, 1, 0, 0, 0, 0);
+                    caster.getWorld().spawnParticle(Particle.WITCH, pLoc, 1, 0, 0, 0, 0);
                     if(angle>40){
                         pLoc.subtract(pDir.multiply(1));
                     }

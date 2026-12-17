@@ -1,7 +1,9 @@
 package me.angeloo.mystica.Components.Items;
 
 
+import me.angeloo.mystica.Components.Items.Equipment.MysticaEquipment;
 import me.angeloo.mystica.Components.MysticaGui.DrawCommand.DrawIconCommand.ConstructedIcon;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -47,13 +49,36 @@ public abstract class MysticaItem {
 
         map.put("identifier", identifier);
 
-        /*
-
-        rest of data derived from itentifer, saved in registry. for example "soul_stone" rarity = epic, icon = icon etc
-
-         */
-
         return map;
     }
+
+    public static MysticaItem deserialize(ConfigurationSection section){
+
+        String identifier = section.getString("identifier");
+
+        if(identifier == null){
+            throw new IllegalArgumentException("item missing identifier");
+        }
+
+        MysticaItems item = MysticaItems.valueOf(identifier.toUpperCase());
+
+        MysticaItemType type = item.getType();
+
+        switch (type){
+            case EQUIPMENT -> {
+                return MysticaEquipment.deserialize(section);
+            }
+            case STACKABLE -> {
+                return StackableItem.deserialize(section);
+            }
+            case UNIDENTIFIED -> {
+                return UnidentifedItem.deserialize(section);
+            }
+        }
+
+        return null;
+    }
+
+
 }
 

@@ -152,50 +152,6 @@ public class ProfileManager {
 
             }
 
-            /*int eqSlot = -1;
-            for(MysticaItem equipment : playerEquipment.getEquipment()){
-
-                eqSlot++;
-
-                if(equipment == null){
-
-                    switch (eqSlot) {
-                        case 0 -> {
-                            config.set(id + ".equipment.WEAPON", null);
-                        }
-                        case 1 -> {
-                            config.set(id + ".equipment.HEAD", null);
-                        }
-                        case 2 -> {
-                            config.set(id + ".equipment.CHEST", null);
-                        }
-                        case 3 -> {
-                            config.set(id + ".equipment.LEGS", null);
-                        }
-                        case 4 -> {
-                            config.set(id + ".equipment.BOOTS", null);
-                        }
-                    }
-
-                    continue;
-                }
-
-                Map<String, Object> equipmentData = equipment.serialize();
-
-                config.createSection(id + ".equipment." + equipment.getId());
-
-                if(equipmentData == null){
-                    continue;
-                }
-
-
-                for(Map.Entry<String, Object> entry : equipmentData.entrySet()){
-                    config.set(id + ".equipment." + equipment.getId() + "." + entry.getKey(), entry.getValue());
-                }
-
-            }*/
-
-
 
             for (int i = 0; i < equipSkills.size(); i++) {
                 config.set(id + ".skill_slots." + i, equipSkills.getSkill(i));
@@ -305,6 +261,40 @@ public class ProfileManager {
                     //equipment
                     PlayerEquipment playerEquipment = new PlayerEquipment(new MysticaEquipment[5]);
 
+
+                    ConfigurationSection equipmentSection = config.getConfigurationSection(id + ".equipment");
+
+                    if(equipmentSection != null){
+
+                        for(String gearPiece : equipmentSection.getKeys(false)){
+
+                            ConfigurationSection gearSection = config.getConfigurationSection(id + ".equipment." + gearPiece);
+
+                            if(gearSection != null){
+
+                                MysticaEquipment equipment = MysticaEquipment.deserialize(gearSection);
+
+                                switch (equipment.getSlot()){
+                                    case WEAPON -> {
+                                        playerEquipment.setWeapon(equipment);
+                                    }
+                                    case BOOTS -> {
+                                        playerEquipment.setBoots(equipment);
+                                    }
+                                    case CHEST -> {
+                                        playerEquipment.setChestPlate(equipment);
+                                    }
+                                    case LEGS -> {
+                                        playerEquipment.setLeggings(equipment);
+                                    }
+                                    case HEAD -> {
+                                        playerEquipment.setHelmet(equipment);
+                                    }
+                                }
+                            }
+
+                        }
+                    }
 
                     /*ConfigurationSection equipmentSection = config.getConfigurationSection(id + ".equipment");
 
@@ -695,7 +685,8 @@ public class ProfileManager {
         newPlayer.setLevel(0);
         newPlayer.setExp(0);
 
-        AttributeInstance maxHealthAttribute = newPlayer.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+
+        AttributeInstance maxHealthAttribute = newPlayer.getAttribute(Attribute.MAX_HEALTH);
         assert maxHealthAttribute != null;
         maxHealthAttribute.setBaseValue(20);
 

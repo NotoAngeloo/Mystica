@@ -1,6 +1,9 @@
 package me.angeloo.mystica.Components.Commands;
 
-import me.angeloo.mystica.Mystica;
+import me.angeloo.mystica.Components.DialogGui.ButtonPattern;
+import me.angeloo.mystica.Components.DialogGui.DialogGui;
+import me.angeloo.mystica.Components.DialogGui.MysticaButton;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -12,8 +15,10 @@ public class Upgrade implements CommandExecutor {
 
     //private final UpgradeInventory upgradeInventory;
 
-    public Upgrade(Mystica main){
+
+    public Upgrade(){
         //upgradeInventory = main.getEquipmentUpgradeManager().getUpgradeInventory();
+
     }
 
     @Override
@@ -26,7 +31,39 @@ public class Upgrade implements CommandExecutor {
                 return true;
             }
 
+            /*ButtonPattern pattern = new ButtonPattern(50, 6);
+            MysticaButton weapon = new MysticaButton(
+                    Component.text("Weapon"),
+                    p -> p.sendMessage("Weapon clicked!")
+            );
+
+            MysticaButton helmet = new MysticaButton(
+                    Component.text("Helmet"),
+                    p -> p.sendMessage("Helmet clicked!")
+            );
+
+            MysticaButton armor = new MysticaButton(
+                    Component.text("Armor"),
+                    p -> p.sendMessage("Armor clicked!")
+            );
+
+// Row 0
+            pattern.setButton(0, 0, weapon);
+
+// Row 1
+            pattern.setButton(1, 1, helmet);
+            pattern.setButton(1, 2, armor);
+
+            pattern.setButton(5, 3, weapon);
+
+
+
+            DialogGui gui = new DialogGui("test", pattern);
+
+           gui.open(player);*/
+
             //upgradeInventory.openUpgradeInventory(player);
+
 
 
             return true;

@@ -1,7 +1,6 @@
 package me.angeloo.mystica.Utility.ShapeRenderer.Gradient;
 
 import me.angeloo.mystica.Components.MysticaGui.DrawCommand.GradientCommand.DrawGradientCommand;
-import me.angeloo.mystica.Components.MysticaGui.Font.UiSpacing;
 import me.angeloo.mystica.Utility.ShapeRenderer.PixelGlyphRegistry;
 import me.angeloo.mystica.Utility.ShapeRenderer.Space.SpaceGlyph;
 import net.md_5.bungee.api.ChatColor;

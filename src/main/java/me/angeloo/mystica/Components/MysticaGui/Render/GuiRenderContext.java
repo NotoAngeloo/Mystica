@@ -1,5 +1,6 @@
 package me.angeloo.mystica.Components.MysticaGui.Render;
 
+import me.angeloo.mystica.Components.DialogGui.Session.DialogSession;
 import me.angeloo.mystica.Components.MysticaGui.DrawCommand.BackgroundDrawCommand.BackgroundDrawCommand;
 import me.angeloo.mystica.Components.MysticaGui.DrawCommand.ContainerCommand.CardStyle;
 import me.angeloo.mystica.Components.MysticaGui.DrawCommand.ContainerCommand.DescriptionCardCommand;
@@ -40,6 +41,8 @@ public class GuiRenderContext {
         this.player = player;
         this.session = session;
     }
+
+
 
     /*
      * ----------------------------------------

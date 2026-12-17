@@ -119,7 +119,7 @@ public class ArcaneContract extends BaseAbility {
 
                 Location particleLoc = new Location(target.getWorld(), x, target.getLocation().getY() + height, z);
 
-                target.getWorld().spawnParticle(Particle.SPELL_WITCH, particleLoc, 1, 0, 0, 0, 0);
+                target.getWorld().spawnParticle(Particle.END_ROD, particleLoc, 1, 0, 0, 0, 0);
 
                 height += .05;
                 angle += 11;
@@ -243,7 +243,7 @@ public class ArcaneContract extends BaseAbility {
 
                             Location particleLoc = new Location(target.getWorld(), x, target.getLocation().getY() + height, z);
 
-                            target.getWorld().spawnParticle(Particle.SPELL_WITCH, particleLoc, 1, 0, 0, 0, 0);
+                            target.getWorld().spawnParticle(Particle.END_ROD, particleLoc, 1, 0, 0, 0, 0);
 
                             height += .05;
                             angle += 11;

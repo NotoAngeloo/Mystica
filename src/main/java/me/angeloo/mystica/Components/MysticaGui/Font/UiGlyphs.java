@@ -1,5 +1,7 @@
 package me.angeloo.mystica.Components.MysticaGui.Font;
 
+import me.angeloo.mystica.Utility.ShapeRenderer.Space.SpaceGlyph;
+
 public class UiGlyphs {
 
     /*
@@ -16,6 +18,14 @@ public class UiGlyphs {
     //bigger glyphs take into account the empty space between slots
     public static final Glyph BUTTON_2x2 = new Glyph(34, 34, 2);
     public static final Glyph BUTTON_3x3 = new Glyph(52, 52, 3);
+
+    public static final Glyph ASSASSIN_BUTTON_3x3 = new Glyph(52,52, 3);
+    public static final Glyph ELEMENTALIST_BUTTON_3x3 = new Glyph(52,52, 3);
+    public static final Glyph MYSTIC_BUTTON_3x3 = new Glyph(52,52, 3);
+    public static final Glyph PALADIN_BUTTON_3x3 = new Glyph(52,52, 3);
+    public static final Glyph RANGER_BUTTON_3x3 = new Glyph(52,52, 3);
+    public static final Glyph SHADOW_KNIGHT_BUTTON_3x3 = new Glyph(52,52, 3);
+    public static final Glyph WARRIOR_BUTTON_3x3 = new Glyph(52,52, 3);
 
     public static final Glyph BUTTON_1x3 = new Glyph(52, 16, 3);
 
@@ -69,16 +79,17 @@ public class UiGlyphs {
 
     static {
 
-        EMPTY_SLOT.addVariant(0, "\uF829\uF821");
-        EMPTY_SLOT.addVariant(1, "\uF829\uF821");
-        EMPTY_SLOT.addVariant(2, "\uF829\uF821");
-        EMPTY_SLOT.addVariant(3, "\uF829\uF821");
-        EMPTY_SLOT.addVariant(4, "\uF829\uF821");
-        EMPTY_SLOT.addVariant(5, "\uF829\uF821");
-        EMPTY_SLOT.addVariant(6, "\uF829\uF821");
-        EMPTY_SLOT.addVariant(7, "\uF829\uF821");
-        EMPTY_SLOT.addVariant(8, "\uF829\uF821");
-        EMPTY_SLOT.addVariant(9, "\uF829\uF821");
+        //idk how to convert this rn, maybe ill fix later
+        EMPTY_SLOT.addVariant(0, SpaceGlyph.width(17));
+        /*EMPTY_SLOT.addVariant(1, SpaceGlyph.width(17));
+        EMPTY_SLOT.addVariant(2, SpaceGlyph.width(17));
+        EMPTY_SLOT.addVariant(3, SpaceGlyph.width(17));
+        EMPTY_SLOT.addVariant(4, SpaceGlyph.width(17));
+        EMPTY_SLOT.addVariant(5, SpaceGlyph.width(17));
+        EMPTY_SLOT.addVariant(6, SpaceGlyph.width(17));
+        EMPTY_SLOT.addVariant(7, SpaceGlyph.width(17));
+        EMPTY_SLOT.addVariant(8, SpaceGlyph.width(17));
+        EMPTY_SLOT.addVariant(9, SpaceGlyph.width(17));*/
 
         LEFT_ARROW.addVariant(0, "\ue4ea");
         LEFT_ARROW.addVariant(1, "\ue4eb");
@@ -167,6 +178,14 @@ public class UiGlyphs {
         //cannot be at 4, 5
         BUTTON_3x3.addVariant(6, "\ue50c");
         //cannot be at 7,8, 9
+
+        ASSASSIN_BUTTON_3x3.addVariant(6, "\ue5ce");
+        ELEMENTALIST_BUTTON_3x3.addVariant(6, "\ue5cf");
+        MYSTIC_BUTTON_3x3.addVariant(6, "\ue5d0");
+        PALADIN_BUTTON_3x3.addVariant(6, "\ue5d1");
+        RANGER_BUTTON_3x3.addVariant(6, "\ue5d2");
+        SHADOW_KNIGHT_BUTTON_3x3.addVariant(6, "\ue5d3");
+        WARRIOR_BUTTON_3x3.addVariant(6, "\ue5d4");
 
         BUTTON_1x3.addVariant(9, "\ue52e");
 

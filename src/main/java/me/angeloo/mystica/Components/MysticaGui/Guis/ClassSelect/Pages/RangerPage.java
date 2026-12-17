@@ -2,12 +2,13 @@ package me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Pages;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
+import me.angeloo.mystica.Components.DialogGui.Context.DialogRenderContext;
 import me.angeloo.mystica.Components.MysticaGui.Font.Glyph;
 import me.angeloo.mystica.Components.MysticaGui.Font.UiGlyphs;
 import me.angeloo.mystica.Components.MysticaGui.GuiButton;
 import me.angeloo.mystica.Components.MysticaGui.GuiManager;
 import me.angeloo.mystica.Components.MysticaGui.GuiSession;
-import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelect;
+import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelectGui;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.ScoutPanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.TamerPanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.GuiPage;
@@ -20,7 +21,7 @@ import java.util.Set;
 
 public class RangerPage extends GuiPage {
 
-    private final ClassSelect gui;
+    private final ClassSelectGui gui;
 
     private final GuiManager guiManager;
 
@@ -28,7 +29,7 @@ public class RangerPage extends GuiPage {
     private final TamerPanel tamerPanel;
 
     public RangerPage(
-            ClassSelect gui,
+            ClassSelectGui gui,
             GuiManager guiManager
     ) {
 
@@ -69,7 +70,7 @@ public class RangerPage extends GuiPage {
 
         context.drawIcon(6, 0, UiGlyphs.PALADIN_ICON);
 
-        context.drawIcon(6, 54, UiGlyphs.BUTTON_3x3);
+        context.drawIcon(6, 54, UiGlyphs.RANGER_BUTTON_3x3);
 
         context.drawIcon(6, 126, UiGlyphs.SHADOW_KNIGHT_ICON);
 
@@ -263,6 +264,37 @@ public class RangerPage extends GuiPage {
                 }
         );
 
+        button(
+                context,
+                new GuiButton(){
+                    @Override
+                    public int slot(){return 85;}
+
+                    @Override
+                    public Set<Integer> interactionSlots(){
+                        return Set.of(84,85,86);
+                    }
+
+                    @Override
+                    public Glyph glyph(){
+                        return UiGlyphs.BUTTON_1;
+                    }
+
+                    @Override
+                    public void click(
+                            Player p,
+                            GuiPage page,
+                            InventoryClickEvent event
+                    ){
+
+                        //set class
+                        gui.getClassSetter().setClass(p, PlayerClass.RANGER);
+
+                        p.closeInventory();
+                    }
+                }
+        );
+
         if(scoutPanel.isVisible(player)){
             scoutPanel.build(player, context);
         }
@@ -270,6 +302,11 @@ public class RangerPage extends GuiPage {
         if(tamerPanel.isVisible(player)){
             tamerPanel.build(player, context);
         }
+    }
+
+    @Override
+    protected void build(Player player, DialogRenderContext context) {
+
     }
 
 }

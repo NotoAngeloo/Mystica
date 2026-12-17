@@ -139,7 +139,7 @@ public class Dreadfall extends BaseAbility {
 
                 armorStand.teleport(current);
 
-                armorStand.getWorld().spawnParticle(Particle.SPELL_WITCH, current.add(0,4,0), 1, 0, 0, 0, 0);
+                armorStand.getWorld().spawnParticle(Particle.END_ROD, current.add(0,4,0), 1, 0, 0, 0, 0);
 
                 if (distance <= 1) {
 
@@ -164,7 +164,7 @@ public class Dreadfall extends BaseAbility {
                         double z = target.getLocation().getZ() + (4 * Math.sin(angle));
                         Location loc = new Location(target.getWorld(), x, (target.getLocation().getY()), z);
 
-                        caster.getWorld().spawnParticle(Particle.SPELL_WITCH, loc, 1,0, 0, 0, 0);
+                        caster.getWorld().spawnParticle(Particle.END_ROD, loc, 1,0, 0, 0, 0);
                     }
 
                     for (Entity entity : caster.getWorld().getNearbyEntities(hitBox)) {

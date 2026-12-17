@@ -153,7 +153,7 @@ public class Bloodsucker extends BaseAbility {
 
                 armorStand.teleport(current);
 
-                caster.getWorld().spawnParticle(Particle.REDSTONE, current.add(0,1,0), 1, 0, 0, 0, 1, new Particle.DustOptions(Color.RED, 1.0f));
+                caster.getWorld().spawnParticle(Particle.CRIT, current.add(0,1,0), 1, 0, 0, 0, 1, new Particle.DustOptions(Color.RED, 1.0f));
 
 
                 if (distance <= 1) {

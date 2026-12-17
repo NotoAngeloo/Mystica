@@ -180,7 +180,7 @@ public class SoulReap extends BaseAbility {
                     double z = center.getZ() + (2 * Math.sin(angle));
                     Location ploc = new Location(target.getWorld(), x, (center.add(0,height,0).getY()), z);
 
-                    caster.getWorld().spawnParticle(Particle.SPELL_WITCH, ploc, 1,0, 0, 0, 0);
+                    caster.getWorld().spawnParticle(Particle.WITCH, ploc, 1,0, 0, 0, 0);
                 }
 
                 if(angle>=-900){

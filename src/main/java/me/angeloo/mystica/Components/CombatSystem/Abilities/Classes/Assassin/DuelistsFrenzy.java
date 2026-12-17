@@ -174,7 +174,7 @@ public class DuelistsFrenzy extends BaseAbility {
                             double y = current.getY() + 1;
                             double z = current.getZ() + (2 * Math.sin(angle));
                             Location loc = new Location(current.getWorld(), x, y, z);
-                            caster.getWorld().spawnParticle(Particle.CRIT_MAGIC, loc, 1,0, 0, 0, 0);
+                            caster.getWorld().spawnParticle(Particle.CRIT, loc, 1,0, 0, 0, 0);
                         }
 
                         //also damage

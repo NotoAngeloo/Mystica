@@ -2,12 +2,13 @@ package me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Pages;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
+import me.angeloo.mystica.Components.DialogGui.Context.DialogRenderContext;
 import me.angeloo.mystica.Components.MysticaGui.Font.Glyph;
 import me.angeloo.mystica.Components.MysticaGui.Font.UiGlyphs;
 import me.angeloo.mystica.Components.MysticaGui.GuiButton;
 import me.angeloo.mystica.Components.MysticaGui.GuiManager;
 import me.angeloo.mystica.Components.MysticaGui.GuiSession;
-import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelect;
+import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelectGui;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.BloodPanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.DoomPanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.GuiPage;
@@ -20,7 +21,7 @@ import java.util.Set;
 
 public class ShadowKnightPage extends GuiPage {
 
-    private final ClassSelect gui;
+    private final ClassSelectGui gui;
 
     private final GuiManager guiManager;
 
@@ -28,7 +29,7 @@ public class ShadowKnightPage extends GuiPage {
     private final BloodPanel bloodPanel;
 
     public ShadowKnightPage(
-            ClassSelect gui,
+            ClassSelectGui gui,
             GuiManager guiManager
     ) {
 
@@ -69,7 +70,7 @@ public class ShadowKnightPage extends GuiPage {
 
         context.drawIcon(6, 0, UiGlyphs.RANGER_ICON);
 
-        context.drawIcon(6, 54, UiGlyphs.BUTTON_3x3);
+        context.drawIcon(6, 54, UiGlyphs.SHADOW_KNIGHT_BUTTON_3x3);
 
         context.drawIcon(6, 126, UiGlyphs.WARRIOR_ICON);
 
@@ -266,6 +267,37 @@ public class ShadowKnightPage extends GuiPage {
                 }
         );
 
+        button(
+                context,
+                new GuiButton(){
+                    @Override
+                    public int slot(){return 85;}
+
+                    @Override
+                    public Set<Integer> interactionSlots(){
+                        return Set.of(84,85,86);
+                    }
+
+                    @Override
+                    public Glyph glyph(){
+                        return UiGlyphs.BUTTON_1;
+                    }
+
+                    @Override
+                    public void click(
+                            Player p,
+                            GuiPage page,
+                            InventoryClickEvent event
+                    ){
+
+                        //set class
+                        gui.getClassSetter().setClass(p, PlayerClass.SHADOW_KNIGHT);
+
+                        p.closeInventory();
+                    }
+                }
+        );
+
         if(doomPanel.isVisible(player)){
             doomPanel.build(player, context);
         }
@@ -273,6 +305,11 @@ public class ShadowKnightPage extends GuiPage {
         if(bloodPanel.isVisible(player)){
             bloodPanel.build(player, context);
         }
+    }
+
+    @Override
+    protected void build(Player player, DialogRenderContext context) {
+
     }
 
 }

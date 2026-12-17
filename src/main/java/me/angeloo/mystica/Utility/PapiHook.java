@@ -123,7 +123,7 @@ public class PapiHook extends PlaceholderExpansion {
         return null;
     }
 
-    public static void registerHook(Mystica main){
-        new PapiHook(main).register();
-    }
+            public static void registerHook(Mystica main){
+                new PapiHook(main).register();
+            }
 }

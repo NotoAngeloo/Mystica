@@ -2,7 +2,7 @@ package me.angeloo.mystica.Components.Quests.Rewards;
 
 import me.angeloo.mystica.Components.Items.MysticaItem;
 import me.angeloo.mystica.Components.Quests.QuestEnums.RewardType;
-import net.minecraft.network.PacketListener;
+
 import org.bukkit.entity.Player;
 
 public class ItemReward implements QuestReward{

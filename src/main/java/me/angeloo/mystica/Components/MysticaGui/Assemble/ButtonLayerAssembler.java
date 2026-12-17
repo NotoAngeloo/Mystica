@@ -5,8 +5,8 @@ import me.angeloo.mystica.Components.MysticaGui.DrawCommand.SlotDrawCommand.Draw
 import me.angeloo.mystica.Components.MysticaGui.Font.Glyph;
 import me.angeloo.mystica.Components.MysticaGui.Font.GlyphVariant;
 import me.angeloo.mystica.Components.MysticaGui.Font.UiGlyphs;
-import me.angeloo.mystica.Components.MysticaGui.Font.UiSpacing;
 import me.angeloo.mystica.Components.MysticaGui.Render.RenderCursor;
+import me.angeloo.mystica.Utility.ShapeRenderer.Space.SpaceGlyph;
 
 import java.util.Arrays;
 import java.util.List;
@@ -143,28 +143,27 @@ public class ButtonLayerAssembler {
              * Resolve glyph
              */
 
-            Glyph glyph =
-                    buffer[slot];
+            Glyph glyph = buffer[slot];
 
             if(glyph == null) {
 
-                glyph =
-                        UiGlyphs.EMPTY_SLOT;
+                glyph = UiGlyphs.EMPTY_SLOT;
             }
 
             /*
              * Resolve variant
              */
 
-            GlyphVariant variant =
-                    glyph.getVariant(row);
+            GlyphVariant variant = glyph.getVariant(row);
 
-            if(variant == null) {
-
-                variant =
-                        UiGlyphs.EMPTY_SLOT
-                                .getVariant(row);
+            if(glyph == UiGlyphs.EMPTY_SLOT){
+                variant = UiGlyphs.EMPTY_SLOT.getVariant(0);
             }
+
+            /*if(variant == null) {
+
+                variant = UiGlyphs.EMPTY_SLOT.getVariant(1);
+            }*/
 
             if(variant == null) {
 
@@ -197,7 +196,8 @@ public class ButtonLayerAssembler {
              * Only add spacing if we are not at row end
              */
 
-            builder.append(UiSpacing.SLOT_GAP);
+            builder.append(SpaceGlyph.width(1));
+            //builder.append(UiSpacing.SLOT_GAP);
         }
     }
 
@@ -223,9 +223,12 @@ public class ButtonLayerAssembler {
             return;
         }
 
-        builder.append(
+        //return to row start
+        builder.append(SpaceGlyph.width(-162));
+
+        /*builder.append(
                 UiSpacing.RETURN_TO_ROW_START
-        );
+        );*/
 
     }
 

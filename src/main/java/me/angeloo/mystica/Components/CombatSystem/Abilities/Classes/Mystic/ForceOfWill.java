@@ -142,7 +142,7 @@ public class ForceOfWill extends BaseAbility {
                     double distanceThisTick = Math.min(distanceToTarget, .75);
                     current.add(direction.normalize().multiply(distanceThisTick));
 
-                    caster.getWorld().spawnParticle(Particle.SPELL_WITCH, current, 1, 0, 0, 0, 0);
+                    caster.getWorld().spawnParticle(Particle.END_ROD, current, 1, 0, 0, 0, 0);
 
                 }
 

@@ -185,10 +185,10 @@ public class IceBolt extends BaseAbility {
                 armorStand.teleport(current);
 
                 if(!breathActive){
-                    caster.getWorld().spawnParticle(Particle.SNOWBALL, current.clone().add(0,1.5,0), 1, 0, 0, 0, 0);
+                    caster.getWorld().spawnParticle(Particle.CRIT, current.clone().add(0,1.5,0), 1, 0, 0, 0, 0);
                 }
                 else{
-                    caster.getWorld().spawnParticle(Particle.BLOCK_CRACK, current.clone().add(0,1.5,0), 5, 0, 0, 0, 0, Material.BLUE_ICE.createBlockData());
+                    caster.getWorld().spawnParticle(Particle.CRIT, current.clone().add(0,1.5,0), 5, 0, 0, 0, 0, Material.BLUE_ICE.createBlockData());
                 }
 
 

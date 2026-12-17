@@ -2,6 +2,7 @@ package me.angeloo.mystica.Components.ProfileComponents;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.Creatures.CreaturesAndCharactersManager;
+import me.angeloo.mystica.Components.Items.Equipment.EquipmentType;
 import me.angeloo.mystica.Components.OldGuis.Storage.MysticaBagCollection;
 import me.angeloo.mystica.Components.Items.Equipment.MysticaEquipment;
 import me.angeloo.mystica.Components.Items.MysticaItem;
@@ -45,7 +46,7 @@ public class ProfileManager {
 
     private final QuestManager questManager;
 
-    private final StatCalculator statCalculator;
+    private final ClassStatCalculator classStatCalculator;
 
 
     private final MysticaPartyManager mysticaPartyManager;
@@ -53,7 +54,7 @@ public class ProfileManager {
 
     private final File subFolder;
     private final ProfileFileWriter profileFileWriter;
-    private final PathingManager pathingManager;
+    //private final PathingManager pathingManager;
 
     private final Map<UUID, PlayerProfile> playerProfiles = new HashMap<>();
     private final Map<UUID, FakePlayerProfile> fakePlayerProfileMap = new HashMap<>();
@@ -83,7 +84,7 @@ public class ProfileManager {
 
     public ProfileManager(Mystica main) {
         this.main = main;
-        statCalculator = main.getStatCalculator();
+        classStatCalculator = main.getStatCalculator();
         bossManager = new BossManager(main, this);
         this.questManager = main.getQuestManager();
         mysticaPartyManager = new MysticaPartyManager(this);
@@ -98,7 +99,7 @@ public class ProfileManager {
         }
         this.subFolder = subfolder;
         profileFileWriter = main.getProfileFileWriter();
-        pathingManager = main.getPathingManager();
+        //pathingManager = main.getPathingManager();
     }
 
     public void saveProfilesToConfig(){
@@ -116,13 +117,13 @@ public class ProfileManager {
 
             PlayerBossLevel playerBossLevel = profile.getPlayerBossLevel();
 
-            String playername = Bukkit.getOfflinePlayer(uuid).getName();
+            String playerName = Bukkit.getOfflinePlayer(uuid).getName();
 
             //MysticaBagCollection collection = profile.getMysticaBagCollection();
 
             YamlConfiguration config = profileFileWriter.createOrLoadProfileFile(uuid);
 
-            config.set(id + ".name", playername);
+            config.set(id + ".name", playerName);
 
             config.set(id + ".stats.level", stats.getLevel());
 
@@ -136,50 +137,20 @@ public class ProfileManager {
             }
 
 
+            ConfigurationSection equipmentSection = config.createSection(id + ".equipment");
 
-            int eqSlot = -1;
-            for(MysticaItem equipment : playerEquipment.getEquipment()){
+            for(EquipmentType type : EquipmentType.values()){
 
-                eqSlot++;
+                MysticaEquipment equipment = playerEquipment.getSlot(type);
 
                 if(equipment == null){
-
-                    switch (eqSlot) {
-                        case 0 -> {
-                            config.set(id + ".equipment.WEAPON", null);
-                        }
-                        case 1 -> {
-                            config.set(id + ".equipment.HEAD", null);
-                        }
-                        case 2 -> {
-                            config.set(id + ".equipment.CHEST", null);
-                        }
-                        case 3 -> {
-                            config.set(id + ".equipment.LEGS", null);
-                        }
-                        case 4 -> {
-                            config.set(id + ".equipment.BOOTS", null);
-                        }
-                    }
-
+                    equipmentSection.set(type.name(), null);
                     continue;
                 }
 
-                Map<String, Object> equipmentData = equipment.serialize();
-
-                config.createSection(id + ".equipment." + equipment.getId());
-
-                if(equipmentData == null){
-                    continue;
-                }
-
-
-                for(Map.Entry<String, Object> entry : equipmentData.entrySet()){
-                    config.set(id + ".equipment." + equipment.getId() + "." + entry.getKey(), entry.getValue());
-                }
+                equipmentSection.createSection(type.name(), equipment.serialize());
 
             }
-
 
 
             for (int i = 0; i < equipSkills.size(); i++) {
@@ -283,7 +254,7 @@ public class ProfileManager {
 
                     //Stats stats = new Stats(level,50,100,50,50, 1);
                     //stats.setLevelStats(level, playerClass, playerSubclass);
-                    Stats stats = statCalculator.calculate(level, playerClass, subClass);
+                    Stats stats = classStatCalculator.calculate(level, playerClass, subClass);
 
                     int hp = stats.getHealth();
 
@@ -292,6 +263,40 @@ public class ProfileManager {
 
 
                     ConfigurationSection equipmentSection = config.getConfigurationSection(id + ".equipment");
+
+                    if(equipmentSection != null){
+
+                        for(String gearPiece : equipmentSection.getKeys(false)){
+
+                            ConfigurationSection gearSection = config.getConfigurationSection(id + ".equipment." + gearPiece);
+
+                            if(gearSection != null){
+
+                                MysticaEquipment equipment = MysticaEquipment.deserialize(gearSection);
+
+                                switch (equipment.getSlot()){
+                                    case WEAPON -> {
+                                        playerEquipment.setWeapon(equipment);
+                                    }
+                                    case BOOTS -> {
+                                        playerEquipment.setBoots(equipment);
+                                    }
+                                    case CHEST -> {
+                                        playerEquipment.setChestPlate(equipment);
+                                    }
+                                    case LEGS -> {
+                                        playerEquipment.setLeggings(equipment);
+                                    }
+                                    case HEAD -> {
+                                        playerEquipment.setHelmet(equipment);
+                                    }
+                                }
+                            }
+
+                        }
+                    }
+
+                    /*ConfigurationSection equipmentSection = config.getConfigurationSection(id + ".equipment");
 
                     if(equipmentSection != null){
 
@@ -331,7 +336,7 @@ public class ProfileManager {
 
                         }
 
-                    }
+                    }*/
 
 
 
@@ -680,7 +685,8 @@ public class ProfileManager {
         newPlayer.setLevel(0);
         newPlayer.setExp(0);
 
-        AttributeInstance maxHealthAttribute = newPlayer.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+
+        AttributeInstance maxHealthAttribute = newPlayer.getAttribute(Attribute.MAX_HEALTH);
         assert maxHealthAttribute != null;
         maxHealthAttribute.setBaseValue(20);
 

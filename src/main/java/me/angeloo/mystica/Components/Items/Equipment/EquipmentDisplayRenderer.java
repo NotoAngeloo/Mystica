@@ -51,6 +51,8 @@ public class EquipmentDisplayRenderer {
         }
     }
 
+
+    //in the future grab from an equipped cosmetic library
     public ItemStack render(MysticaEquipment item){
         Material material = resolveMaterial(item);
 
@@ -121,12 +123,15 @@ public class EquipmentDisplayRenderer {
             return stack;
         }
 
+
         meta.setDisplayName(" ");
         meta.setCustomModelData(1);
         meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         stack.setItemMeta(meta);
         return stack;
     }
+
+
 
     private Material resolveMaterial(
             MysticaEquipment item
@@ -135,7 +140,7 @@ public class EquipmentDisplayRenderer {
         return switch (item.getSlot()) {
 
             case HEAD ->
-                    Material.CHAIN;
+                    Material.IRON_CHAIN;
 
             case CHEST ->
                     Material.CHAINMAIL_CHESTPLATE;

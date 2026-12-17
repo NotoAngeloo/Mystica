@@ -128,7 +128,7 @@ public class BossManager {
         Profile profile = profileManager.getNonPlayerProfileFromUUID(uuid);
         double maxHealth = profile.getTotalHealth();
         profile.setCurrentHealth(maxHealth);
-        AttributeInstance maxHealthAttribute = boss.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance maxHealthAttribute = boss.getAttribute(Attribute.MAX_HEALTH);
         assert maxHealthAttribute != null;
         boss.setHealth(maxHealthAttribute.getBaseValue());
 

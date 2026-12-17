@@ -2,12 +2,13 @@ package me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Pages;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
+import me.angeloo.mystica.Components.DialogGui.Context.DialogRenderContext;
 import me.angeloo.mystica.Components.MysticaGui.Font.Glyph;
 import me.angeloo.mystica.Components.MysticaGui.Font.UiGlyphs;
 import me.angeloo.mystica.Components.MysticaGui.GuiButton;
 import me.angeloo.mystica.Components.MysticaGui.GuiManager;
 import me.angeloo.mystica.Components.MysticaGui.GuiSession;
-import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelect;
+import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelectGui;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.DawnPanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.DivinePanel;
 import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels.TemplarPanel;
@@ -21,7 +22,7 @@ import java.util.Set;
 
 public class PaladinPage extends GuiPage {
 
-    private final ClassSelect gui;
+    private final ClassSelectGui gui;
 
     private final GuiManager guiManager;
 
@@ -30,7 +31,7 @@ public class PaladinPage extends GuiPage {
     private final DivinePanel divinePanel;
 
     public PaladinPage(
-            ClassSelect gui,
+            ClassSelectGui gui,
             GuiManager guiManager
     ) {
 
@@ -72,7 +73,7 @@ public class PaladinPage extends GuiPage {
 
         context.drawIcon(6, 0, UiGlyphs.MYSTIC_ICON);
 
-        context.drawIcon(6, 54, UiGlyphs.BUTTON_3x3);
+        context.drawIcon(6, 54, UiGlyphs.PALADIN_BUTTON_3x3);
 
         context.drawIcon(6, 126, UiGlyphs.RANGER_ICON);
 
@@ -265,6 +266,37 @@ public class PaladinPage extends GuiPage {
                 }
         );
 
+        button(
+                context,
+                new GuiButton(){
+                    @Override
+                    public int slot(){return 85;}
+
+                    @Override
+                    public Set<Integer> interactionSlots(){
+                        return Set.of(84,85,86);
+                    }
+
+                    @Override
+                    public Glyph glyph(){
+                        return UiGlyphs.BUTTON_1;
+                    }
+
+                    @Override
+                    public void click(
+                            Player p,
+                            GuiPage page,
+                            InventoryClickEvent event
+                    ){
+
+                        //set class
+                        gui.getClassSetter().setClass(p, PlayerClass.PALADIN);
+
+                        p.closeInventory();
+                    }
+                }
+        );
+
         if(templarPanel.isVisible(player)){
             templarPanel.build(player, context);
         }
@@ -276,6 +308,11 @@ public class PaladinPage extends GuiPage {
         if(divinePanel.isVisible(player)){
             divinePanel.build(player, context);
         }
+    }
+
+    @Override
+    protected void build(Player player, DialogRenderContext context) {
+
     }
 
 }

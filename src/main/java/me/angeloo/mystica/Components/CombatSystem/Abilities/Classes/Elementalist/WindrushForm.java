@@ -84,7 +84,7 @@ public class WindrushForm extends BaseAbility {
 
 
 
-                caster.getWorld().spawnParticle(Particle.EXPLOSION_NORMAL, caster.getLocation(), 1);
+                caster.getWorld().spawnParticle(Particle.CRIT, caster.getLocation(), 1);
 
                 Vector playerVel = caster.getVelocity();
                 double speed = playerVel.length();

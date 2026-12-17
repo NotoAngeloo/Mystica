@@ -1,5 +1,7 @@
 package me.angeloo.mystica.Components.MysticaGui.Render;
 
+import me.angeloo.mystica.Components.DialogGui.Context.DialogRenderContext;
+import me.angeloo.mystica.Components.DialogGui.Session.DialogSession;
 import me.angeloo.mystica.Components.MysticaGui.Assemble.GuiAssembler;
 
 import me.angeloo.mystica.Components.MysticaGui.GuiSession;
@@ -36,6 +38,25 @@ public class GuiRenderer {
         return assembler.assemble(
                 context
         );
+    }
+
+    public GuiRenderResult render(
+            Player player,
+            DialogSession session
+    ) {
+
+        DialogRenderContext context =
+                new DialogRenderContext(
+                        player,
+                        session
+                );
+
+        session.getCurrentPage().render(
+                player,
+                context
+        );
+
+        return assembler.assemble(context);
     }
 
 }

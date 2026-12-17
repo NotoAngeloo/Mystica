@@ -1,0 +1,89 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '8.3.5'
+}
+
+group = 'me.angeloo'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+
+    maven {
+        name = "spigot"
+        url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/"
+    }
+
+    maven {
+        name = "papermc"
+        url = "https://repo.papermc.io/repository/maven-public/"
+    }
+
+    maven {
+        name = "sonatype"
+        url = "https://oss.sonatype.org/content/groups/public/"
+    }
+
+    maven {
+        name = "lumine"
+        url = "https://mvn.lumine.io/repository/maven-public/"
+    }
+
+    maven {
+        name = "dmulloy2"
+        url = "https://repo.dmulloy2.net/repository/public/"
+    }
+
+    maven {
+        name = "placeholderapi"
+        url = "https://repo.extendedclip.com/content/repositories/placeholderapi/"
+    }
+
+    maven {
+        name = "jitpack"
+        url = "https://jitpack.io"
+    }
+}
+
+dependencies {
+    //compileOnly "org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT"
+
+    //compileOnly "io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT"
+
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
+
+    compileOnly "io.lumine:Mythic-Dist:5.2.1"
+
+    compileOnly "me.clip:placeholderapi:2.11.5"
+
+    // Replaces Maven systemPath dependency
+    compileOnly files("libs/MythicDungeons-1.4.1.jar")
+
+    compileOnly "com.github.NEZNAMY:TAB-API:5.2.2"
+
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}
+
+processResources {
+    filesMatching("plugin.yml") {
+        expand(project.properties)
+    }
+}
+
+shadowJar {
+    archiveClassifier.set("")
+}
+
+build {
+    dependsOn shadowJar
+}
+

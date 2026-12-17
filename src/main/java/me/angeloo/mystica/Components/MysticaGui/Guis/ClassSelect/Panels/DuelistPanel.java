@@ -2,13 +2,12 @@ package me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.Panels;
 
 import me.angeloo.mystica.Components.CombatSystem.Classes.PlayerClass;
 import me.angeloo.mystica.Components.CombatSystem.Classes.SubClass;
+import me.angeloo.mystica.Components.DialogGui.Context.DialogRenderContext;
 import me.angeloo.mystica.Components.MysticaGui.DrawCommand.ContainerCommand.CardStyle;
-import me.angeloo.mystica.Components.MysticaGui.Font.UiGlyphs;
-import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelect;
+import me.angeloo.mystica.Components.MysticaGui.Guis.ClassSelect.ClassSelectGui;
 import me.angeloo.mystica.Components.MysticaGui.Guis.GuiPanel;
 import me.angeloo.mystica.Components.MysticaGui.Render.GuiRenderContext;
 import me.angeloo.mystica.Utility.ShapeRenderer.Gradient.GradientDirection;
-import me.angeloo.mystica.Utility.ShapeRenderer.Gradient.GradientRenderers;
 import me.angeloo.mystica.Utility.ShapeRenderer.Icon.ConstructedIcons;
 import org.bukkit.entity.Player;
 
@@ -18,9 +17,9 @@ import java.util.List;
 
 public class DuelistPanel extends GuiPanel {
 
-    private final ClassSelect gui;
+    private final ClassSelectGui gui;
 
-    public DuelistPanel(ClassSelect gui){
+    public DuelistPanel(ClassSelectGui gui){
         this.gui = gui;
     }
 
@@ -41,13 +40,18 @@ public class DuelistPanel extends GuiPanel {
 
     }
 
+    @Override
+    public void build(Player player, DialogRenderContext context) {
+
+    }
+
     private void drawContent(GuiRenderContext context){
 
         context.drawDescriptionCard(
                 180,
                 -32,
 
-                ConstructedIcons.DUELIST_ICON,
+                ConstructedIcons.DUELIST_FRENZY,
 
                 List.of(
                         SubClass.DUELIST.getDisplayName(),

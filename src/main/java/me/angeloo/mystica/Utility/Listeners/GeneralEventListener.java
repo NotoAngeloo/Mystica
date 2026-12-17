@@ -15,6 +15,7 @@ import me.angeloo.mystica.Components.EntityBehavior.AggroTick;
 import me.angeloo.mystica.Components.EntityBehavior.FakePlayerAiManager;
 import me.angeloo.mystica.Components.Hud.HudManager;
 import me.angeloo.mystica.Components.Items.Equipment.EquipmentDisplayRenderer;
+import me.angeloo.mystica.Components.Items.Equipment.GearReader;
 import me.angeloo.mystica.Components.Parties.MysticaPartyManager;
 import me.angeloo.mystica.Components.ProfileComponents.EquipSkills;
 import me.angeloo.mystica.Components.ProfileComponents.NonPlayerStuff.Yield;
@@ -64,7 +65,7 @@ public class GeneralEventListener implements Listener {
     private final DailyData dailyData;
     private final ProfileManager profileManager;
     private final MysticaPartyManager mysticaPartyManager;
-    private final PathingManager pathingManager;
+    //private final PathingManager pathingManager;
     private final AggroTick aggroTick;
     private final AggroManager aggroManager;
     private final PvpManager pvpManager;
@@ -106,7 +107,7 @@ public class GeneralEventListener implements Listener {
         hudManager = main.getHudManager();
         dailyData = main.getDailyData();
         profileManager = main.getProfileManager();
-        pathingManager = main.getPathingManager();
+        //pathingManager = main.getPathingManager();
         itemGetter = main.getItemGetter();
         fakePlayerAiManager = main.getFakePlayerAiManager();
         aggroTick = main.getAggroTick();
@@ -184,7 +185,7 @@ public class GeneralEventListener implements Listener {
 
         if (!profileManager.getPlayerNameMap().containsKey(player.getName())) {
 
-            AttributeInstance maxHealthAttribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+            AttributeInstance maxHealthAttribute = player.getAttribute(Attribute.MAX_HEALTH);
             assert maxHealthAttribute != null;
 
             if (maxHealthAttribute.getBaseValue() != 20) {

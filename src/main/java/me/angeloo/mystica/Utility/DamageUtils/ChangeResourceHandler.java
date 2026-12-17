@@ -201,7 +201,7 @@ public class ChangeResourceHandler {
 
         double ratio = newCurrentHealth / actualMaxHealth;
 
-        double maxHealth = entity.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue();
+        double maxHealth = entity.getAttribute(Attribute.MAX_HEALTH).getBaseValue();
 
         int hearts = (int) Math.ceil(ratio * maxHealth);
 
@@ -377,7 +377,7 @@ public class ChangeResourceHandler {
 
         double ratio = newCurrentHealth / actualMaxHealth;
 
-        double maxHealth = entity.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue();
+        double maxHealth = entity.getAttribute(Attribute.MAX_HEALTH).getBaseValue();
         double hearts =  Math.ceil(ratio * maxHealth);
         if(hearts > maxHealth){
             hearts = maxHealth;

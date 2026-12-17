@@ -1,85 +1,80 @@
 package me.angeloo.mystica.Components.Items.Equipment;
 
+import me.angeloo.mystica.Components.Items.Equipment.Rolls.SkillRoll;
+import me.angeloo.mystica.Components.ProfileComponents.PlayerEquipment;
+import me.angeloo.mystica.Components.ProfileComponents.ProfileManager;
+import me.angeloo.mystica.Mystica;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+import java.util.Map;
+
 public class EquipmentStatCalculator {
 
-    public EquipmentStats getBaseStats(
-            MysticaEquipment item
+
+    private final ProfileManager profileManager;
+
+    public EquipmentStatCalculator(Mystica main){
+        profileManager = main.getProfileManager();
+    }
+
+    public EquipmentStatResult allEquipmentStats(Player player) {
+
+        EquipmentStatResult result = new EquipmentStatResult();
+
+        PlayerEquipment playerEquipment =
+                profileManager.getAnyProfile(player).getPlayerEquipment();
+
+        for (MysticaEquipment piece : playerEquipment.getEquipment()) {
+
+            if (piece == null) {
+                continue;
+            }
+
+            result.add(calculateStatsOfThisEquipment(piece));
+        }
+
+        return result;
+    }
+
+    public EquipmentStatResult calculateStatsOfThisEquipment(
+            MysticaEquipment equipment
     ) {
 
-        EquipmentStats stats =
-                new EquipmentStats();
+        EquipmentStatResult result = new EquipmentStatResult();
 
-        int level = item.getLevel();
+        int level = equipment.getLevel();
 
-        switch (item.getSlot()) {
+        EquipmentStats baseStats = equipment.getSlot().getBaseStats(level);
 
-            case WEAPON -> {
+        for (StatType type : StatType.values()) {
+            result.addStat(type, baseStats.get(type));
+        }
 
-                stats.add(
-                        StatType.ATTACK,
-                        3 * level
-                );
+        List<StatType> statRolls = equipment.getStatRolls();
 
-                stats.add(
-                        StatType.HEALTH,
-                        18 * level
-                );
+        if(!statRolls.isEmpty()){
 
-                stats.add(
-                        StatType.DEFENSE,
-                        4 * level
-                );
+            StatType highStat = statRolls.get(0);
+            StatType lowStat = statRolls.get(1);
 
-                stats.add(
-                        StatType.MAGIC_DEFENSE,
-                        4 * level
-                );
-            }
+            baseStats.add(highStat, highStat.getHighStatRollAmount(level));
+            baseStats.add(lowStat, lowStat.getLowStatRollAmount(level));
 
-            case HEAD -> {
+        }
 
-                stats.add(
-                        StatType.HEALTH,
-                        50 * level
-                );
-            }
+        List<SkillRoll> skillRolls = equipment.getSkillRolls();
 
-            case CHEST -> {
-
-                stats.add(
-                        StatType.HEALTH,
-                        31 * level
-                );
-
-                stats.add(
-                        StatType.DEFENSE,
-                        4 * level
-                );
-
-                stats.add(
-                        StatType.MAGIC_DEFENSE,
-                        4 * level
-                );
-            }
-
-            case LEGS -> {
-
-                stats.add(
-                        StatType.ATTACK,
-                        4 * level
-                );
-            }
-
-            case BOOTS -> {
-
-                stats.add(
-                        StatType.ATTACK,
-                        2 * level
-                );
+        if(!skillRolls.isEmpty()){
+            for (SkillRoll roll : equipment.getSkillRolls()) {
+                result.addSkill(roll.skillId(), roll.amount());
             }
         }
 
-        return stats;
+
+        return result;
     }
+
+
 
 }
